@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin → Swift Cheatsheet</title>
+<meta name="description" content="Kotlin aati hai, toh Swift ko usi se map karke seekho. Side-by-side Kotlin vs Swift cheatsheet with Hinglish notes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f14'/><text x='32' y='42' font-size='30' text-anchor='middle' font-family='sans-serif' fill='%23ff9f5a'>K→S</text></svg>">
+<link rel="stylesheet" href="assets/highlight-dark.min.css">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#0f141b; --card:#121922; --card2:#161e29; --border:#243040;
+  --text:#e6edf3; --muted:#9aa7b5; --accent:#7aa2ff; --kotlin:#b48cff; --swift:#ff9f5a;
+  --note-bg:#14202e; --note-border:#2c4a6e; --warn-bg:#2a2112; --warn-border:#7a5a1e; --warn:#f5c76b;
+  --code-bg:#0d1117; --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.9em;background:#1c2533;border:1px solid #2a3647;border-radius:6px;padding:.05em .35em;color:#ffd9a8}
+
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.15rem;color:var(--text);white-space:nowrap}
+.brand .k{color:var(--kotlin)} .brand .s{color:var(--swift)}
+.search-wrap{flex:1 1 280px;position:relative;min-width:200px}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6}
+#search{width:100%;padding:10px 40px 10px 38px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1rem;outline:none}
+#search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(122,162,255,.18)}
+#clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--muted);font-size:1.2rem;cursor:pointer;display:none;padding:2px 8px}
+
+.layout{max-width:1320px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+.sidebar{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+.sidebar h3{margin:0 0 8px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.toc{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:6px 10px;border-radius:8px;color:#c3cdd8;font-size:.93rem;border-left:2px solid transparent}
+.toc li a:hover{background:var(--card);text-decoration:none;color:var(--text)}
+.toc li a.active{color:var(--text);background:var(--card2);border-left-color:var(--accent)}
+.toc-mobile{display:none}
+
+.hero{margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:2.2rem;line-height:1.2;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);font-size:1.05rem}
+.hero .legend{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+#status{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:0 0 22px}
+.card h2{margin:0 0 14px;font-size:1.35rem}
+.card h2 .anchor{color:var(--text)}
+.card h2 .anchor:hover{text-decoration:none;color:var(--accent)}
+
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.pane{min-width:0;background:var(--code-bg);display:flex;flex-direction:column}
+.pane + .pane{border-left:1px solid var(--border)}
+.pane-head{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:var(--card2);border-bottom:1px solid var(--border)}
+.lang-badge{font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.pane-kotlin .lang-badge{color:var(--kotlin)}
+.pane-swift .lang-badge{color:var(--swift)}
+.copy{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:2px 9px;font-size:.78rem;cursor:pointer}
+.copy:hover{color:var(--text);border-color:var(--accent)}
+pre{margin:0;overflow-x:auto;flex:1}
+pre code.hljs, pre code{display:block;background:transparent;border:0;padding:14px 16px;font-family:var(--mono);font-size:.88rem;line-height:1.55;tab-size:4;white-space:pre;color:#c9d1d9}
+
+.note{margin:14px 0 0;padding:12px 14px;background:var(--note-bg);border:1px solid var(--note-border);border-left:4px solid var(--accent);border-radius:10px}
+.note-label{font-weight:700;color:var(--accent);margin-right:6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+thead th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+th.k{color:var(--kotlin)} th.s{color:var(--swift)}
+tbody tr:hover{background:var(--card2)}
+
+.callout{padding:12px 14px;background:var(--warn-bg);border:1px solid var(--warn-border);border-left:4px solid var(--warn);border-radius:10px;margin-bottom:14px}
+.callout strong{color:var(--warn)}
+ol.gotchas{margin:0;padding-left:1.4em}
+ol.gotchas li{margin:8px 0;padding-left:4px}
+ol.gotchas li::marker{color:var(--warn);font-weight:700}
+
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 10px}
+.hidden{display:none !important}
+
+#top-btn{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:1.2rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+#top-btn.show{opacity:1;pointer-events:auto}
+#top-btn:hover{border-color:var(--accent)}
+
+footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;gap:16px}
+  .sidebar{display:none}
+  .toc-mobile{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:18px}
+  .toc-mobile summary{cursor:pointer;padding:12px 16px;font-weight:600}
+  .toc-mobile .toc{padding:0 8px 10px;columns:2;column-gap:10px}
+  .toc-mobile .toc li{break-inside:avoid}
+}
+@media (max-width:760px){
+  .compare{grid-template-columns:1fr}
+  .pane + .pane{border-left:0;border-top:1px solid var(--border)}
+  .hero h1{font-size:1.7rem}
+  .card{padding:16px}
+  .toc-mobile .toc{columns:1}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="k">Kotlin</span> → <span class="s">Swift</span> Cheatsheet</a>
+    <div class="search-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search… e.g. optional, actor, struct  (press /)" autocomplete="off" aria-label="Search topics">
+      <button id="clear" type="button" aria-label="Clear search">×</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <aside class="sidebar" aria-label="Table of contents">
+    <h3>Contents</h3>
+    <ul class="toc">
+      <li><a href="#quick-map" data-toc="quick-map">Quick symbol map</a></li>
+      <li><a href="#variables" data-toc="variables">1. Variables &amp; constants</a></li>
+      <li><a href="#types-collections" data-toc="types-collections">2. Basic types, collections &amp; ranges</a></li>
+      <li><a href="#optionals" data-toc="optionals">3. Null safety vs optionals</a></li>
+      <li><a href="#control-flow" data-toc="control-flow">4. Control flow</a></li>
+      <li><a href="#functions" data-toc="functions">5. Functions</a></li>
+      <li><a href="#closures" data-toc="closures">6. Lambdas vs closures</a></li>
+      <li><a href="#classes-structs" data-toc="classes-structs">7. Classes vs structs</a></li>
+      <li><a href="#protocols" data-toc="protocols">8. Interfaces vs protocols, extensions</a></li>
+      <li><a href="#enums" data-toc="enums">9. Enums &amp; sealed types</a></li>
+      <li><a href="#generics" data-toc="generics">10. Generics</a></li>
+      <li><a href="#errors" data-toc="errors">11. Error handling</a></li>
+      <li><a href="#concurrency" data-toc="concurrency">12. Coroutines vs Swift concurrency</a></li>
+      <li><a href="#visibility" data-toc="visibility">13. Visibility modifiers</a></li>
+      <li><a href="#memory" data-toc="memory">14. Memory: GC vs ARC</a></li>
+      <li><a href="#ui" data-toc="ui">15. Android vs iOS UI: Compose vs SwiftUI</a></li>
+      <li><a href="#gotchas" data-toc="gotchas">Top 10 gotchas for Kotlin devs</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h1>Kotlin → Swift Cheatsheet</h1>
+      <p>Kotlin aati hai, toh Swift ko usi se map karke seekho. Har section mein Kotlin aur Swift ka code saath-saath hai, aur neeche ek Hinglish gotcha note.</p>
+      <div class="legend"><span class="pill">15 topics</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
+      <p id="status" aria-live="polite">15 topics + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.</p>
+    </div>
+
+    <details class="toc-mobile" data-only-empty>
+      <summary>📑 Contents</summary>
+      <ul class="toc">
+      <li><a href="#quick-map" data-toc="quick-map">Quick symbol map</a></li>
+      <li><a href="#variables" data-toc="variables">1. Variables &amp; constants</a></li>
+      <li><a href="#types-collections" data-toc="types-collections">2. Basic types, collections &amp; ranges</a></li>
+      <li><a href="#optionals" data-toc="optionals">3. Null safety vs optionals</a></li>
+      <li><a href="#control-flow" data-toc="control-flow">4. Control flow</a></li>
+      <li><a href="#functions" data-toc="functions">5. Functions</a></li>
+      <li><a href="#closures" data-toc="closures">6. Lambdas vs closures</a></li>
+      <li><a href="#classes-structs" data-toc="classes-structs">7. Classes vs structs</a></li>
+      <li><a href="#protocols" data-toc="protocols">8. Interfaces vs protocols, extensions</a></li>
+      <li><a href="#enums" data-toc="enums">9. Enums &amp; sealed types</a></li>
+      <li><a href="#generics" data-toc="generics">10. Generics</a></li>
+      <li><a href="#errors" data-toc="errors">11. Error handling</a></li>
+      <li><a href="#concurrency" data-toc="concurrency">12. Coroutines vs Swift concurrency</a></li>
+      <li><a href="#visibility" data-toc="visibility">13. Visibility modifiers</a></li>
+      <li><a href="#memory" data-toc="memory">14. Memory: GC vs ARC</a></li>
+      <li><a href="#ui" data-toc="ui">15. Android vs iOS UI: Compose vs SwiftUI</a></li>
+      <li><a href="#gotchas" data-toc="gotchas">Top 10 gotchas for Kotlin devs</a></li>
+      </ul>
+    </details>
+
+    <section class="card" id="quick-map" data-only-empty>
+      <h2><a class="anchor" href="#quick-map">Quick symbol map</a></h2>
+      <table>
+        <thead><tr><th class="k">Kotlin</th><th class="s">Swift</th></tr></thead>
+        <tbody>
+        <tr><td><code>val</code></td><td><code>let</code></td></tr>
+        <tr><td><code>var</code></td><td><code>var</code></td></tr>
+        <tr><td><code>null</code></td><td><code>nil</code></td></tr>
+        <tr><td><code>$name</code> / <code>${expr}</code></td><td><code>\(name)</code> / <code>\(expr)</code></td></tr>
+        <tr><td><code>?:</code></td><td><code>??</code></td></tr>
+        <tr><td><code>!!</code></td><td><code>!</code></td></tr>
+        <tr><td><code>when</code></td><td><code>switch</code></td></tr>
+        <tr><td><code>fun</code></td><td><code>func</code></td></tr>
+        <tr><td><code>it</code></td><td><code>$0</code></td></tr>
+        <tr><td><code>interface</code></td><td><code>protocol</code></td></tr>
+        <tr><td><code>sealed class</code></td><td><code>enum</code> with associated values</td></tr>
+        <tr><td><code>suspend</code> / <code>launch</code></td><td><code>async</code> / <code>Task { }</code></td></tr>
+        <tr><td><code>Flow</code></td><td><code>AsyncSequence</code></td></tr>
+        <tr><td>GC</td><td>ARC</td></tr>
+        <tr><td><code>@Composable</code></td><td><code>View</code></td></tr>
+        <tr><td><code>remember { mutableStateOf() }</code></td><td><code>@State</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+<section class="card topic" id="variables" data-search="variables &amp; constants val var let const constant string template interpolation type inference swift mein `let` = kotlin ka `val`, aur `var` dono mein same hai. string ke andar value daalne ke liye kotlin `$x` / `${x}` use karta hai, swift `\(x)` use karta hai. swift mein `++`/`--` nahi hote.">
+  <h2><a class="anchor" href="#variables">1. Variables &amp; constants</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">val name = &quot;Praveen&quot;      // read-only
+var count = 0             // mutable
+count += 1
+
+val pi: Double = 3.14     // explicit type
+val city = &quot;Indore&quot;       // inferred String
+
+val msg = &quot;Hi $name, from ${city}!&quot;
+val len = &quot;Length: ${name.length}&quot;</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">let name = &quot;Praveen&quot;      // constant
+var count = 0             // mutable
+count += 1                // no ++ or -- in Swift
+
+let pi: Double = 3.14     // explicit type
+let city = &quot;Indore&quot;       // inferred String
+
+let msg = &quot;Hi \(name), from \(city)!&quot;
+let len = &quot;Length: \(name.count)&quot;</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Swift mein <code>let</code> = Kotlin ka <code>val</code>, aur <code>var</code> dono mein same hai. String ke andar value daalne ke liye Kotlin <code>$x</code> / <code>${x}</code> use karta hai, Swift <code>\(x)</code> use karta hai. Swift mein <code>++</code>/<code>--</code> nahi hote.</p>
+</section>
+
+<section class="card topic" id="types-collections" data-search="basic types, collections &amp; ranges int double bool char string list mutablelist array map dictionary set range until downto step stride reversed swift ke array, dictionary aur set value types hain aur `let`/`var` se hi decide hota hai ki mutable hain ya nahi. isliye `list` vs `mutablelist` jaisa alag type nahi hai. swift mein dictionary ka subscript optional return karta hai (`ages[&quot;x&quot;]` is `int?`), bilkul kotlin ki tarah.">
+  <h2><a class="anchor" href="#types-collections">2. Basic types, collections &amp; ranges</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">val i: Int = 42
+val d: Double = 3.14
+val ok: Boolean = true
+val c: Char = &#x27;K&#x27;          // single quotes
+val s: String = &quot;hi&quot;
+
+val ro: List&lt;String&gt; = listOf(&quot;a&quot;, &quot;b&quot;)
+val rw = mutableListOf(&quot;a&quot;, &quot;b&quot;)
+rw.add(&quot;c&quot;)
+
+val ages = mapOf(&quot;amy&quot; to 30)
+val mAges = mutableMapOf(&quot;amy&quot; to 30)
+mAges[&quot;bob&quot;] = 25
+
+val tags: Set&lt;String&gt; = setOf(&quot;ios&quot;, &quot;ios&quot;) // {ios}
+
+for (x in 1..5) { }        // 1,2,3,4,5
+for (x in 1 until 5) { }  // 1,2,3,4
+for (x in 5 downTo 1) { }
+for (x in 0..10 step 2) { }</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">let i: Int = 42
+let d: Double = 3.14
+let ok: Bool = true
+let c: Character = &quot;K&quot;    // double quotes
+let s: String = &quot;hi&quot;
+
+let ro: [String] = [&quot;a&quot;, &quot;b&quot;]   // let = immutable array
+var rw = [&quot;a&quot;, &quot;b&quot;]
+rw.append(&quot;c&quot;)
+
+let ages = [&quot;amy&quot;: 30]
+var mAges = [&quot;amy&quot;: 30]
+mAges[&quot;bob&quot;] = 25
+
+let tags: Set&lt;String&gt; = [&quot;ios&quot;, &quot;ios&quot;] // {ios}
+
+for x in 1...5 { }        // 1,2,3,4,5
+for x in 1..&lt;5 { }        // 1,2,3,4
+for x in (1...5).reversed() { }
+for x in stride(from: 0, through: 10, by: 2) { }</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Swift ke Array, Dictionary aur Set value types hain aur <code>let</code>/<code>var</code> se hi decide hota hai ki mutable hain ya nahi. Isliye <code>List</code> vs <code>MutableList</code> jaisa alag type nahi hai. Swift mein Dictionary ka subscript optional return karta hai (<code>ages[&quot;x&quot;]</code> is <code>Int?</code>), bilkul Kotlin ki tarah.</p>
+</section>
+
+<section class="card topic" id="optionals" data-search="null safety vs optionals null nil optional safe call elvis coalesce force unwrap if let guard let smart cast shorthand kotlin ka `null` = swift ka `nil`, `?:` = `??`, `!!` = `!`. swift mein smart cast nahi hota, isliye `if let` / `guard let` se unwrap karte ho. `if let nick` wala shorthand swift 5.7+ mein aaya hai; purana syntax `if let nick = nick` hai.">
+  <h2><a class="anchor" href="#optionals">3. Null safety vs optionals</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">var nick: String? = null
+
+val a = nick?.length            // Int?
+val b = nick?.length ?: 0       // elvis
+val c = nick!!.length           // crash if null
+
+if (nick != null) {
+    println(nick.length)        // smart cast
+}
+
+fun f() {
+    val d = nick ?: return   // early exit
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">var nick: String? = nil
+
+let a = nick?.count             // Int?
+let b = nick?.count ?? 0        // nil-coalescing
+let c = nick!.count             // crash if nil
+
+if let nick {
+    print(nick.count)           // unwrapped copy
+}
+
+func f() {
+    guard let nick else { return } // early exit
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Kotlin ka <code>null</code> = Swift ka <code>nil</code>, <code>?:</code> = <code>??</code>, <code>!!</code> = <code>!</code>. Swift mein smart cast nahi hota, isliye <code>if let</code> / <code>guard let</code> se unwrap karte ho. <code>if let nick</code> wala shorthand Swift 5.7+ mein aaya hai; purana syntax <code>if let nick = nick</code> hai.</p>
+</section>
+
+<section class="card topic" id="control-flow" data-search="control flow if expression ternary when switch pattern matching fallthrough for while loop guard where case let swift ka `switch` by default aage nahi girta (koi fallthrough nahi) aur exhaustive hona zaroori hai. `if`/`switch` ko expression ki tarah use karna swift 5.9+ mein aaya hai. `withindex()` = `enumerated()`.">
+  <h2><a class="anchor" href="#control-flow">4. Control flow</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">val grade = if (score &gt;= 50) &quot;pass&quot; else &quot;fail&quot;
+
+when (x) {
+    1 -&gt; println(&quot;one&quot;)
+    2, 3 -&gt; println(&quot;two or three&quot;)
+    in 4..9 -&gt; println(&quot;small&quot;)
+    else -&gt; println(&quot;big&quot;)
+}
+
+when (shape) {
+    is Circle -&gt; println(shape.radius)
+    is Square -&gt; println(shape.side)
+}
+
+for (item in list) { }
+for ((i, v) in list.withIndex()) { }
+while (n &gt; 0) { n-- }</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">let grade = if score &gt;= 50 { &quot;pass&quot; } else { &quot;fail&quot; }
+// old style: score &gt;= 50 ? &quot;pass&quot; : &quot;fail&quot;
+
+switch x {
+case 1: print(&quot;one&quot;)
+case 2, 3: print(&quot;two or three&quot;)
+case 4...9: print(&quot;small&quot;)
+default: print(&quot;big&quot;)
+}
+
+switch shape {
+case let c as Circle: print(c.radius)
+case let s as Square: print(s.side)
+default: break
+}
+
+for item in list { }
+for (i, v) in list.enumerated() { }
+while n &gt; 0 { n -= 1 }</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Swift ka <code>switch</code> by default aage nahi girta (koi fallthrough nahi) aur exhaustive hona zaroori hai. <code>if</code>/<code>switch</code> ko expression ki tarah use karna Swift 5.9+ mein aaya hai. <code>withIndex()</code> = <code>enumerated()</code>.</p>
+</section>
+
+<section class="card topic" id="functions" data-search="functions fun func default named args argument labels underscore varargs inout single expression return swift mein parameter ka naam call site pe default se label ban jaata hai, isliye `greet(&quot;sam&quot;)` compile nahi hoga, `greet(name: &quot;sam&quot;)` likhna padega. label hataane ke liye `_` lagao. kotlin ka named argument `name = x` hai, swift ka `name: x`.">
+  <h2><a class="anchor" href="#functions">5. Functions</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">fun greet(name: String, greeting: String = &quot;Hi&quot;): String {
+    return &quot;$greeting, $name&quot;
+}
+greet(&quot;Sam&quot;)
+greet(name = &quot;Sam&quot;, greeting = &quot;Yo&quot;)
+
+fun move(from: Int, to: Int) { }
+move(from = 1, to = 5)
+
+fun sum(vararg nums: Int): Int = nums.sum()
+
+fun double(x: Int): Int = x * 2
+
+// no inout: return a new value instead
+fun inc(x: Int): Int = x + 1</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">func greet(name: String, greeting: String = &quot;Hi&quot;) -&gt; String {
+    return &quot;\(greeting), \(name)&quot;
+}
+greet(name: &quot;Sam&quot;)
+greet(name: &quot;Sam&quot;, greeting: &quot;Yo&quot;)
+
+func move(from start: Int, to end: Int) { }
+move(from: 1, to: 5)      // external labels
+
+func noLabel(_ x: Int) { }
+noLabel(3)                // _ hides the label
+
+func sum(_ nums: Int...) -&gt; Int { nums.reduce(0, +) }
+
+func double(_ x: Int) -&gt; Int { x * 2 }   // implicit return
+
+func inc(_ x: inout Int) { x += 1 }
+var n = 1
+inc(&amp;n)                   // n == 2</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Swift mein parameter ka naam call site pe default se label ban jaata hai, isliye <code>greet(&quot;Sam&quot;)</code> compile nahi hoga, <code>greet(name: &quot;Sam&quot;)</code> likhna padega. Label hataane ke liye <code>_</code> lagao. Kotlin ka named argument <code>name = x</code> hai, Swift ka <code>name: x</code>.</p>
+</section>
+
+<section class="card topic" id="closures" data-search="lambdas vs closures lambda closure it $0 trailing escaping weak self capture list map filter reduce fold kotlin ka `it` = swift ka `$0`. swift mein jo closure baad mein chalega uspe `@escaping` likhna padta hai (default non-escaping hai). class ke andar closure mein `self` strong capture hota hai, isliye `[weak self]` use karo.">
+  <h2><a class="anchor" href="#closures">6. Lambdas vs closures</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">val double: (Int) -&gt; Int = { x -&gt; x * 2 }
+val triple: (Int) -&gt; Int = { it * 3 }
+
+val evens = nums.filter { it % 2 == 0 }
+val doubled = nums.map { it * 2 }
+val total = nums.fold(0) { acc, x -&gt; acc + x }
+
+fun load(onDone: (String) -&gt; Unit) { onDone(&quot;ok&quot;) }
+load { result -&gt; println(result) }   // trailing lambda
+
+// captured var can be changed
+var count = 0
+val inc = { count++ }</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">let double: (Int) -&gt; Int = { x in x * 2 }
+let triple: (Int) -&gt; Int = { $0 * 3 }
+
+let evens = nums.filter { $0 % 2 == 0 }
+let doubled = nums.map { $0 * 2 }
+let total = nums.reduce(0) { acc, x in acc + x }
+
+var stored: ((String) -&gt; Void)?
+
+func load(onDone: @escaping (String) -&gt; Void) {
+    stored = onDone          // saved for later
+}
+load { result in print(result) }    // trailing closure
+
+load { [weak self] result in
+    self?.show(result)       // avoid retain cycle
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Kotlin ka <code>it</code> = Swift ka <code>$0</code>. Swift mein jo closure baad mein chalega uspe <code>@escaping</code> likhna padta hai (default non-escaping hai). Class ke andar closure mein <code>self</code> strong capture hota hai, isliye <code>[weak self]</code> use karo.</p>
+</section>
+
+<section class="card topic" id="classes-structs" data-search="classes vs structs data class struct value semantics reference semantics copy init constructor mutating let immutable equals sabse bada mental shift: swift ka `struct` value type hai, assign karne pe copy banta hai, jabki kotlin ki `data class` bhi reference type hai. struct ke andar khud ko badalne wale method pe `mutating` zaroori hai, aur `let` wala struct kabhi mutate nahi hota.">
+  <h2><a class="anchor" href="#classes-structs">7. Classes vs structs</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">data class Point(var x: Int, var y: Int)
+
+val a = Point(1, 2)
+val b = a            // same object
+b.x = 99             // a.x == 99 too
+
+val c = a.copy(y = 5) // explicit copy
+println(a == c)      // structural equals
+
+class Counter(val start: Int) {
+    var n = start
+    init { println(&quot;created&quot;) }
+    constructor() : this(0)
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">struct Point {
+    var x: Int
+    var y: Int
+}                            // memberwise init free
+
+let a = Point(x: 1, y: 2)
+var b = a            // COPY of a
+b.x = 99             // a.x is still 1
+
+struct Counter {
+    var n = 0
+    mutating func tick() { n += 1 }
+}
+var k = Counter()
+k.tick()
+// let k2 = Counter(); k2.tick()  // error: let
+
+class Ref {
+    var n = 0
+    init(n: Int) { self.n = n }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Sabse bada mental shift: Swift ka <code>struct</code> value type hai, assign karne pe copy banta hai, jabki Kotlin ki <code>data class</code> bhi reference type hai. Struct ke andar khud ko badalne wale method pe <code>mutating</code> zaroori hai, aur <code>let</code> wala struct kabhi mutate nahi hota.</p>
+</section>
+
+<section class="card topic" id="protocols" data-search="interfaces vs protocols, extensions interface protocol default implementation extension function extension computed property kotlin ka `interface` = swift ka `protocol`, aur structs, enums, classes teeno protocol adopt kar sakte hain. default implementation protocol ke `extension` mein likhte hain. swift extensions mein stored properties add nahi kar sakte, sirf computed properties aur methods.">
+  <h2><a class="anchor" href="#protocols">8. Interfaces vs protocols, extensions</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">interface Shape {
+    fun area(): Double
+    fun describe(): String =
+        &quot;area = ${area()}&quot;     // default impl
+}
+
+class Circle(val r: Double) : Shape {
+    override fun area() = 3.14 * r * r
+}
+
+// extension function
+fun String.isEmail(): Boolean =
+    contains(&quot;@&quot;)
+
+&quot;a@b.in&quot;.isEmail()</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">protocol Shape {
+    func area() -&gt; Double
+    func describe() -&gt; String
+}
+
+extension Shape {
+    func describe() -&gt; String {
+        &quot;area = \(area())&quot;       // default impl
+    }
+}
+
+struct Circle: Shape {
+    let r: Double
+    func area() -&gt; Double { 3.14 * r * r }
+}
+
+// extension
+extension String {
+    var isEmail: Bool { contains(&quot;@&quot;) }
+}
+
+&quot;a@b.in&quot;.isEmail</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Kotlin ka <code>interface</code> = Swift ka <code>protocol</code>, aur structs, enums, classes teeno protocol adopt kar sakte hain. Default implementation protocol ke <code>extension</code> mein likhte hain. Swift extensions mein stored properties add nahi kar sakte, sirf computed properties aur methods.</p>
+</section>
+
+<section class="card topic" id="enums" data-search="enums &amp; sealed types enum class sealed class sealed interface associated values raw value when switch exhaustive swift ka `enum` hi kotlin ke `sealed class` ka kaam karta hai, kyunki uske cases ke saath associated values aa sakti hain. raw value (`: int`) ke saath simple enum bhi ban jaata hai. dono languages mein `when`/`switch` exhaustive hona chahiye.">
+  <h2><a class="anchor" href="#enums">9. Enums &amp; sealed types</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">enum class Direction { NORTH, SOUTH }
+
+sealed class NetworkResult {
+    data class Success(val data: String) : NetworkResult()
+    data class Error(val code: Int) : NetworkResult()
+    data object Loading : NetworkResult()
+}
+
+fun show(r: NetworkResult) = when (r) {
+    is NetworkResult.Success -&gt; r.data
+    is NetworkResult.Error -&gt; &quot;err ${r.code}&quot;
+    NetworkResult.Loading -&gt; &quot;...&quot;
+}   // compiler checks all cases</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">enum Direction { case north, south }
+
+enum NetworkResult {
+    case success(data: String)
+    case error(code: Int)
+    case loading
+}
+
+func show(_ r: NetworkResult) -&gt; String {
+    switch r {
+    case .success(let data): return data
+    case .error(let code): return &quot;err \(code)&quot;
+    case .loading: return &quot;...&quot;
+    }
+}   // compiler checks all cases
+
+enum Planet: Int { case mercury = 1, venus }</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Swift ka <code>enum</code> hi Kotlin ke <code>sealed class</code> ka kaam karta hai, kyunki uske cases ke saath associated values aa sakti hain. Raw value (<code>: Int</code>) ke saath simple enum bhi ban jaata hai. Dono languages mein <code>when</code>/<code>switch</code> exhaustive hona chahiye.</p>
+</section>
+
+<section class="card topic" id="generics" data-search="generics generic in out variance associatedtype some any opaque existential where constraint kotlin ka `out`/`in` jaisa declaration-site variance swift mein nahi hai. swift protocols mein `associatedtype` hota hai. `some shape` ka matlab hai ek fixed hidden type (swiftui ka `body` aisa hi hai), `any shape` ka matlab koi bhi type jo shape ho (kotlin ke interface type jaisa, thoda runtime cost).">
+  <h2><a class="anchor" href="#generics">10. Generics</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">fun &lt;T&gt; firstOr(list: List&lt;T&gt;, fallback: T): T =
+    list.firstOrNull() ?: fallback
+
+// declaration-site variance
+interface Producer&lt;out T&gt; { fun get(): T }
+interface Consumer&lt;in T&gt; { fun put(item: T) }
+
+fun &lt;T&gt; maxOf2(a: T, b: T): T
+    where T : Comparable&lt;T&gt; =
+    if (a &gt; b) a else b
+
+fun draw(s: Shape) { }   // interface type</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">func firstOr&lt;T&gt;(_ list: [T], fallback: T) -&gt; T {
+    list.first ?? fallback
+}
+
+protocol Producer {
+    associatedtype Item      // generic placeholder
+    func get() -&gt; Item
+}
+
+func maxOf2&lt;T&gt;(_ a: T, _ b: T) -&gt; T
+    where T: Comparable {
+    a &gt; b ? a : b
+}
+
+func make() -&gt; some Shape { Circle(r: 1) } // opaque
+func draw(_ s: any Shape) { }             // existential</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Kotlin ka <code>out</code>/<code>in</code> jaisa declaration-site variance Swift mein nahi hai. Swift protocols mein <code>associatedtype</code> hota hai. <code>some Shape</code> ka matlab hai ek fixed hidden type (SwiftUI ka <code>body</code> aisa hi hai), <code>any Shape</code> ka matlab koi bhi type jo Shape ho (Kotlin ke interface type jaisa, thoda runtime cost).</p>
+</section>
+
+<section class="card topic" id="errors" data-search="error handling try catch finally exception throws try? try! do catch result runcatching error enum kotlin mein koi bhi function exception throw kar sakta hai. swift mein throwing function pe `throws` likhna padta hai aur call pe `try` lagana padta hai, warna compile error aata hai. `try?` error ko `nil` bana deta hai, `try!` crash karta hai.">
+  <h2><a class="anchor" href="#errors">11. Error handling</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">fun parse(s: String): Int = s.toInt()
+
+try {
+    val n = parse(&quot;x&quot;)
+} catch (e: NumberFormatException) {
+    println(&quot;bad input&quot;)
+} finally {
+    println(&quot;done&quot;)
+}
+
+val r: Result&lt;Int&gt; = runCatching { parse(&quot;x&quot;) }
+r.getOrElse { 0 }
+r.onFailure { println(it) }</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">enum ParseError: Error { case badInput }
+
+func parse(_ s: String) throws -&gt; Int {
+    guard let n = Int(s) else {
+        throw ParseError.badInput
+    }
+    return n
+}
+
+do {
+    let n = try parse(&quot;x&quot;)
+    print(n)
+} catch ParseError.badInput {
+    print(&quot;bad input&quot;)
+} catch {
+    print(error)
+}
+
+let a = try? parse(&quot;x&quot;)   // Int? (nil on error)
+let b = try! parse(&quot;1&quot;)   // crash on error
+
+let r: Result&lt;Int, Error&gt; = Result { try parse(&quot;x&quot;) }</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Kotlin mein koi bhi function exception throw kar sakta hai. Swift mein throwing function pe <code>throws</code> likhna padta hai aur call pe <code>try</code> lagana padta hai, warna compile error aata hai. <code>try?</code> error ko <code>nil</code> bana deta hai, <code>try!</code> crash karta hai.</p>
+</section>
+
+<section class="card topic" id="concurrency" data-search="coroutines vs swift concurrency coroutine suspend async await launch task flow asyncsequence asyncstream dispatchers main mainactor structured concurrency actor taskgroup kotlin ka `suspend` = swift ka `async`, aur swift mein har async call pe `await` likhna padta hai. `launch` = `task { }`, `flow` = `asyncsequence` (banane ke liye `asyncstream`), `dispatchers.main` = `@mainactor`. swift ka `actor` shared mutable state ko data race se bachata hai; uske members ko bahar se `await` ke saath access karte hain.">
+  <h2><a class="anchor" href="#concurrency">12. Coroutines vs Swift concurrency</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">suspend fun fetchUser(): User {
+    delay(100)
+    return api.user()
+}
+
+scope.launch {            // fire and forget
+    val u = fetchUser()
+}
+
+val d = scope.async { fetchUser() }
+val u = d.await()
+
+fun ticks(): Flow&lt;Int&gt; = flow {
+    for (i in 1..3) emit(i)
+}
+ticks().collect { println(it) }
+
+withContext(Dispatchers.Main) {
+    updateUi()
+}
+
+coroutineScope {
+    launch { a() }
+    launch { b() }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">func fetchUser() async throws -&gt; User {
+    try await Task.sleep(for: .milliseconds(100))
+    return try await api.user()
+}
+
+Task {                    // fire and forget
+    let u = try await fetchUser()
+}
+
+async let a = fetchUser()
+async let b = fetchUser()
+let both = try await (a, b)
+
+func ticks() -&gt; AsyncStream&lt;Int&gt; {
+    AsyncStream { c in
+        for i in 1...3 { c.yield(i) }
+        c.finish()
+    }
+}
+for await t in ticks() { print(t) }
+
+@MainActor
+func updateUi() { }
+
+await withTaskGroup(of: Void.self) { g in
+    g.addTask { await work1() }
+    g.addTask { await work2() }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Kotlin ka <code>suspend</code> = Swift ka <code>async</code>, aur Swift mein har async call pe <code>await</code> likhna padta hai. <code>launch</code> = <code>Task { }</code>, <code>Flow</code> = <code>AsyncSequence</code> (banane ke liye <code>AsyncStream</code>), <code>Dispatchers.Main</code> = <code>@MainActor</code>. Swift ka <code>actor</code> shared mutable state ko data race se bachata hai; uske members ko bahar se <code>await</code> ke saath access karte hain.</p>
+</section>
+
+<section class="card topic" id="visibility" data-search="visibility modifiers private protected internal public open fileprivate visibility access module kotlin ka default `public` hai, swift ka default `internal` hai. swift mein `protected` nahi hai. swift ka `public` class bahar ke module se subclass nahi ho sakti, uske liye `open` chahiye. kotlin ka file-level `private` = swift ka `fileprivate`.">
+  <h2><a class="anchor" href="#visibility">13. Visibility modifiers</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">// default is public
+public class Api
+internal class Repo      // same module
+private fun helper() { } // file / class only
+
+open class Base {
+    protected val x = 1  // subclasses
+}
+
+// classes are final by default,
+// need &#x27;open&#x27; to subclass</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">// default is internal
+public class Api         // usable outside module,
+                         // not subclassable outside
+open class Base          // subclassable outside module
+internal class Repo      // same module
+fileprivate func helper() { } // same file
+private func tiny() { }  // enclosing declaration
+
+// no protected in Swift</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Kotlin ka default <code>public</code> hai, Swift ka default <code>internal</code> hai. Swift mein <code>protected</code> nahi hai. Swift ka <code>public</code> class bahar ke module se subclass nahi ho sakti, uske liye <code>open</code> chahiye. Kotlin ka file-level <code>private</code> = Swift ka <code>fileprivate</code>.</p>
+</section>
+
+<section class="card topic" id="memory" data-search="memory: gc vs arc gc garbage collector arc reference counting weak unowned retain cycle leak deinit finalize kotlin (jvm) mein gc hai jo cycles bhi saaf kar deta hai. swift mein arc hai: har strong reference count badhata hai, aur do objects ek dusre ko strong rakhein toh leak. isliye ek taraf `weak` lagao aur closures mein `[weak self]` use karo. `unowned` non-optional hota hai, lekin object mar chuka ho toh crash.">
+  <h2><a class="anchor" href="#memory">14. Memory: GC vs ARC</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">class Owner {
+    var pet: Pet? = null
+}
+class Pet {
+    var owner: Owner? = null   // GC handles cycles
+}
+
+// weak reference when needed
+val ref = WeakReference(owner)
+
+// closure capturing this: GC cleans up</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">class Owner {
+    var pet: Pet?
+}
+class Pet {
+    weak var owner: Owner?   // breaks the cycle
+    unowned let tag: Tag     // non-optional, assumes alive
+    deinit { print(&quot;gone&quot;) }
+}
+
+class VM {
+    var onTap: (() -&gt; Void)?
+    func setup() {
+        onTap = { [weak self] in
+            self?.handle()
+        }
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Kotlin (JVM) mein GC hai jo cycles bhi saaf kar deta hai. Swift mein ARC hai: har strong reference count badhata hai, aur do objects ek dusre ko strong rakhein toh leak. Isliye ek taraf <code>weak</code> lagao aur closures mein <code>[weak self]</code> use karo. <code>unowned</code> non-optional hota hai, lekin object mar chuka ho toh crash.</p>
+</section>
+
+<section class="card topic" id="ui" data-search="android vs ios ui: compose vs swiftui compose swiftui composable view remember mutablestateof state viewmodel stateflow observable observableobject column row box vstack hstack zstack lazycolumn list lazyvstack modifier navhost navigationstack gradle spm activity lifecycle app scene `@composable` function = `view` struct ka `body`. `remember { mutablestateof() }` = `@state`. `viewmodel` + `stateflow` = `@observable` class (ios 17+; purana tareeka `observableobject` + `@published`). `column`/`row`/`box` = `vstack`/`hstack`/`zstack`, compose ka `modifier.padding()` = swiftui ka `.padding()` (dono mein order matter karta hai). gradle dependencies = spm packages (xcode mein file &gt; add package dependencies). `activity` lifecycle ki jagah swiftui mein `app` + `scene` hai, aur `scenephase` (`active`/`inactive`/`background`) se app ki state milti hai.">
+  <h2><a class="anchor" href="#ui">15. Android vs iOS UI: Compose vs SwiftUI</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">@Composable
+fun Counter() {
+    var count by remember { mutableStateOf(0) }
+    Column {
+        Text(&quot;Count: $count&quot;)
+        Button(onClick = { count++ }) {
+            Text(&quot;Add&quot;)
+        }
+    }
+}
+
+class Vm : ViewModel() {
+    private val _ui = MutableStateFlow(0)
+    val ui = _ui.asStateFlow()
+}
+
+LazyColumn {
+    items(list) { item -&gt; Text(item) }
+}
+
+NavHost(nav, startDestination = &quot;home&quot;) {
+    composable(&quot;home&quot;) { HomeScreen() }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">struct Counter: View {
+    @State private var count = 0
+    var body: some View {
+        VStack {
+            Text(&quot;Count: \(count)&quot;)
+            Button(&quot;Add&quot;) { count += 1 }
+        }
+    }
+}
+
+@Observable
+class Vm {
+    var ui = 0
+}
+
+List(list, id: \.self) { item in
+    Text(item)
+}
+// or ScrollView { LazyVStack { ... } }
+
+NavigationStack {
+    HomeScreen()
+        .navigationDestination(for: String.self) { _ in
+            DetailScreen()
+        }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> <code>@Composable</code> function = <code>View</code> struct ka <code>body</code>. <code>remember { mutableStateOf() }</code> = <code>@State</code>. <code>ViewModel</code> + <code>StateFlow</code> = <code>@Observable</code> class (iOS 17+; purana tareeka <code>ObservableObject</code> + <code>@Published</code>). <code>Column</code>/<code>Row</code>/<code>Box</code> = <code>VStack</code>/<code>HStack</code>/<code>ZStack</code>, Compose ka <code>Modifier.padding()</code> = SwiftUI ka <code>.padding()</code> (dono mein order matter karta hai). Gradle dependencies = SPM packages (Xcode mein File &gt; Add Package Dependencies). <code>Activity</code> lifecycle ki jagah SwiftUI mein <code>App</code> + <code>Scene</code> hai, aur <code>scenePhase</code> (<code>active</code>/<code>inactive</code>/<code>background</code>) se app ki state milti hai.</p>
+</section>
+
+    <section class="card" id="gotchas" data-search="top 10 gotchas struct copy hota hai: `var b = a` ke baad `b` badalne se `a` nahi badalta. kotlin ki `data class` reference type hai. `let` wala struct poori tarah immutable hai, uski `var` property bhi nahi badal sakti. kotlin mein `val` sirf reference fix karta hai. argument labels: swift mein `greet(name: &quot;sam&quot;)` likhna padta hai, jab tak `_` se label na hataya ho. `switch` exhaustive hona chahiye aur fallthrough nahi hota. `else` ki jagah `default` aata hai. optionals: `!` force unwrap kotlin ke `!!` jaisa crash karta hai. `if let` / `guard let` / `??` use karo. arc retain cycles: closures mein `[weak self]`, aur do classes ke beech ek taraf `weak` reference. `++` aur `--` nahi hain, `+= 1` aur `-= 1` likho. default visibility `internal` hai, `public` nahi. bahar se subclass karne ke liye `open` chahiye. struct ke method jo khud ko badle, uspe `mutating` likhna padta hai. kotlin ka `.let { }` scope function hai, swift ka `let` constant hai. naam same, kaam alag.">
+      <h2><a class="anchor" href="#gotchas">Top 10 gotchas for Kotlin devs</a></h2>
+      <div class="callout"><strong>Sabse pehle ye 3 yaad rakho:</strong> Structs copy hote hain, argument labels call site pe likhne padte hain, aur ARC cycles ke liye <code>[weak self]</code>.</div>
+      <ol class="gotchas">
+    <li>Struct copy hota hai: <code>var b = a</code> ke baad <code>b</code> badalne se <code>a</code> nahi badalta. Kotlin ki <code>data class</code> reference type hai.</li>
+    <li><code>let</code> wala struct poori tarah immutable hai, uski <code>var</code> property bhi nahi badal sakti. Kotlin mein <code>val</code> sirf reference fix karta hai.</li>
+    <li>Argument labels: Swift mein <code>greet(name: &quot;Sam&quot;)</code> likhna padta hai, jab tak <code>_</code> se label na hataya ho.</li>
+    <li><code>switch</code> exhaustive hona chahiye aur fallthrough nahi hota. <code>else</code> ki jagah <code>default</code> aata hai.</li>
+    <li>Optionals: <code>!</code> force unwrap Kotlin ke <code>!!</code> jaisa crash karta hai. <code>if let</code> / <code>guard let</code> / <code>??</code> use karo.</li>
+    <li>ARC retain cycles: closures mein <code>[weak self]</code>, aur do classes ke beech ek taraf <code>weak</code> reference.</li>
+    <li><code>++</code> aur <code>--</code> nahi hain, <code>+= 1</code> aur <code>-= 1</code> likho.</li>
+    <li>Default visibility <code>internal</code> hai, <code>public</code> nahi. Bahar se subclass karne ke liye <code>open</code> chahiye.</li>
+    <li>Struct ke method jo khud ko badle, uspe <code>mutating</code> likhna padta hai.</li>
+    <li>Kotlin ka <code>.let { }</code> scope function hai, Swift ka <code>let</code> constant hai. Naam same, kaam alag.</li>
+      </ol>
+    </section>
+
+    <div class="empty" id="no-results">Koi section nahi mila. Doosra keyword try karo.</div>
+  </main>
+</div>
+
+<footer>Kotlin → Swift Cheatsheet · Code snippets are illustrative and were not compiled.</footer>
+
+<button id="top-btn" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<script src="assets/highlight.min.js"></script>
+<script src="assets/kotlin.min.js"></script>
+<script src="assets/swift.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("search");
+  var clearBtn = document.getElementById("clear");
+  var status = document.getElementById("status");
+  var topics = Array.prototype.slice.call(document.querySelectorAll("[data-search]"));
+  var onlyWhenEmpty = Array.prototype.slice.call(document.querySelectorAll("[data-only-empty]"));
+  var emptyMsg = document.getElementById("no-results");
+  var TOTAL_TOPICS = 15;
+
+  function applyFilter() {
+    var q = input.value.trim().toLowerCase();
+    var topicHits = 0, gotchaHits = 0;
+    topics.forEach(function (el) {
+      var hit = q === "" || el.getAttribute("data-search").toLowerCase().indexOf(q) !== -1;
+      el.classList.toggle("hidden", !hit);
+      if (hit) { if (el.id === "gotchas") gotchaHits++; else topicHits++; }
+    });
+    onlyWhenEmpty.forEach(function (el) { el.classList.toggle("hidden", q !== ""); });
+    clearBtn.style.display = q === "" ? "none" : "block";
+    if (q === "") {
+      status.textContent = "15 topics + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.";
+      emptyMsg.style.display = "none";
+    } else {
+      var n = topicHits + gotchaHits;
+      status.textContent = n + " section mile.";
+      emptyMsg.style.display = n === 0 ? "block" : "none";
+    }
+  }
+  input.addEventListener("input", applyFilter);
+  clearBtn.addEventListener("click", function () { input.value = ""; applyFilter(); input.focus(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    if (e.key === "Escape" && document.activeElement === input) { input.value = ""; applyFilter(); }
+  });
+
+  // Copy buttons
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.closest(".pane").querySelector("pre code");
+      var text = code.textContent;
+      function done() { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy"; }, 1400); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+  });
+  function fallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // Back to top
+  var topBtn = document.getElementById("top-btn");
+  function onScroll() { topBtn.classList.toggle("show", window.scrollY > 400); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  onScroll();
+
+  // TOC active state
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll("[data-toc]"));
+  var byId = {};
+  tocLinks.forEach(function (a) { (byId[a.getAttribute("data-toc")] = byId[a.getAttribute("data-toc")] || []).push(a); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          tocLinks.forEach(function (a) { a.classList.remove("active"); });
+          (byId[en.target.id] || []).forEach(function (a) { a.classList.add("active"); });
+        }
+      });
+    }, { rootMargin: "-80px 0px -70% 0px", threshold: 0 });
+    document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
+  }
+  document.querySelectorAll(".toc-mobile .toc a").forEach(function (a) {
+    a.addEventListener("click", function () { a.closest("details").open = false; });
+  });
+
+  // Syntax highlighting (local highlight.js)
+  if (window.hljs) {
+    document.querySelectorAll("pre code").forEach(function (el) { window.hljs.highlightElement(el); });
+  }
+})();
+</script>
+</body>
+</html>
