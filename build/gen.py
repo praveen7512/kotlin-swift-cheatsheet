@@ -1,6 +1,21 @@
-import json, html, re, os
+import json, html, re, os, subprocess
 OUT = "/workspace/ai-assistant-project/kotlin-swift-cheatsheet-site"
-d = json.load(open("/tmp/data.json"))
+# Source of truth: the canvas Page source (.source.canvas.tsx, local copy, gitignored).
+# Extract the SECTIONS / GOTCHAS / QUICK_MAP data literals by evaluating them with node.
+_src = open(os.path.join(OUT, ".source.canvas.tsx"), encoding="utf-8").read()
+_data = _src[_src.index("type Sec"):_src.index("export default function App")]
+_data = re.sub(r"^type Sec = \{[\s\S]*?\};\n", "", _data)
+for _t in ["SECTIONS: Sec[]", "GOTCHAS: string[]", "QUICK_MAP: string[][]"]:
+    _data = _data.replace("const " + _t + " =", "const " + _t.split(":")[0] + " =")
+_js = "/tmp/ks_extract.mjs"
+open(_js, "w", encoding="utf-8").write("globalThis.__data=(()=>{" + _data + "\nreturn {SECTIONS, GOTCHAS, QUICK_MAP};})();\n")
+_out = subprocess.run(["node", "--experimental-strip-types", "-e",
+                       "import('" + _js + "').then(()=>process.stdout.write(JSON.stringify(globalThis.__data)))"],
+                      capture_output=True, text=True, check=True).stdout
+d = json.loads(_out)
+N_TOPICS = len(d["SECTIONS"])
+N_COMPOSE = len([x for x in d["SECTIONS"] if x["id"].startswith("compose-")])
+SUMMARY = f"{N_TOPICS} topics ({N_COMPOSE} Compose vs SwiftUI) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho."
 SECTIONS, GOTCHAS, QUICK_MAP = d["SECTIONS"], d["GOTCHAS"], d["QUICK_MAP"]
 
 fixes = []
@@ -40,12 +55,27 @@ def code_pane(lang, label, code):
   <pre><code class="language-{lang}">{esc(code)}</code></pre>
 </div>'''
 
-toc_items = [("quick-map", "Quick symbol map")] + [(s["id"], f'{s["n"]}. {s["title"]}') for s in SECTIONS] + [("gotchas", "Top 10 gotchas for Kotlin devs")]
-toc_html = "\n".join(f'      <li><a href="#{i}" data-toc="{i}">{esc(l)}</a></li>' for i, l in toc_items)
+toc_items = [("quick-map", "Quick symbol map", False)]
+for s in SECTIONS:
+    toc_items.append((s["id"], f'{s["n"]}. {s["title"]}', s["id"].startswith("compose-")))
+toc_items.append(("gotchas", "Top 10 gotchas for Kotlin devs", False))
+_toc_lines = []
+_group_done = False
+for i, l, is_compose in toc_items:
+    if is_compose and not _group_done:
+        _toc_lines.append('      <li class="toc-group">Compose vs SwiftUI (deep dive)</li>')
+        _group_done = True
+    _toc_lines.append(f'      <li><a href="#{i}" data-toc="{i}">{esc(l)}</a></li>')
+toc_html = "\n".join(_toc_lines)
 
 sections_html = []
 for s in SECTIONS:
     search_text = (s["title"] + " " + s["keys"] + " " + s["note"]).lower()
+    if s["id"] == "compose-basics":
+        sections_html.append('''<div class="group-banner" id="compose-vs-swiftui" data-only-empty>
+  <h2>Jetpack Compose vs SwiftUI: deep dive</h2>
+  <p>Compose (BOM 2024+, Material3) aur SwiftUI (iOS 17+) ka poora side-by-side comparison: basics, layouts, modifiers, components, state, ViewModel, lists, navigation, side effects, theming, animations, image loading, performance, aur ek mini todo app.</p>
+</div>''')
     sections_html.append(f'''<section class="card topic" id="{s["id"]}" data-search="{esc(search_text)}">
   <h2><a class="anchor" href="#{s["id"]}">{esc(s["n"])}. {esc(s["title"])}</a></h2>
   <div class="compare">
@@ -143,6 +173,11 @@ ol.gotchas li::marker{color:var(--warn);font-weight:700}
 
 footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.88rem}
 
+.toc-group{margin:12px 0 4px;padding:4px 10px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--swift);border-top:1px solid var(--border)}
+.group-banner{margin:34px 0 22px;padding:20px 22px;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,rgba(180,140,255,.12),rgba(255,159,90,.12))}
+.group-banner h2{margin:0 0 6px;font-size:1.5rem}
+.group-banner p{margin:0;color:var(--muted)}
+
 @media (max-width:980px){
   .layout{grid-template-columns:1fr;gap:16px}
   .sidebar{display:none}
@@ -160,16 +195,16 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
 }
 '''
 
-JS = r'''
+JS = (r'''
 (function () {
   "use strict";
+  var SUMMARY_TEXT = __SUMMARY__;
   var input = document.getElementById("search");
   var clearBtn = document.getElementById("clear");
   var status = document.getElementById("status");
   var topics = Array.prototype.slice.call(document.querySelectorAll("[data-search]"));
   var onlyWhenEmpty = Array.prototype.slice.call(document.querySelectorAll("[data-only-empty]"));
   var emptyMsg = document.getElementById("no-results");
-  var TOTAL_TOPICS = 15;
 
   function applyFilter() {
     var q = input.value.trim().toLowerCase();
@@ -182,7 +217,7 @@ JS = r'''
     onlyWhenEmpty.forEach(function (el) { el.classList.toggle("hidden", q !== ""); });
     clearBtn.style.display = q === "" ? "none" : "block";
     if (q === "") {
-      status.textContent = "15 topics + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.";
+      status.textContent = SUMMARY_TEXT;
       emptyMsg.style.display = "none";
     } else {
       var n = topicHits + gotchaHits;
@@ -247,7 +282,7 @@ JS = r'''
     document.querySelectorAll("pre code").forEach(function (el) { window.hljs.highlightElement(el); });
   }
 })();
-'''
+''')
 
 page = f'''<!DOCTYPE html>
 <html lang="en">
@@ -284,8 +319,8 @@ page = f'''<!DOCTYPE html>
     <div class="hero">
       <h1>Kotlin → Swift Cheatsheet</h1>
       <p>Kotlin aati hai, toh Swift ko usi se map karke seekho. Har section mein Kotlin aur Swift ka code saath-saath hai, aur neeche ek Hinglish gotcha note.</p>
-      <div class="legend"><span class="pill">15 topics</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
-      <p id="status" aria-live="polite">15 topics + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.</p>
+      <div class="legend"><span class="pill">{N_TOPICS} topics</span><span class="pill">{N_COMPOSE} Compose vs SwiftUI</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
+      <p id="status" aria-live="polite">{SUMMARY}</p>
     </div>
 
     <details class="toc-mobile" data-only-empty>
@@ -330,5 +365,6 @@ page = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
+page = page.replace("__SUMMARY__", json.dumps(SUMMARY, ensure_ascii=False))
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
 print("wrote index.html", len(page))

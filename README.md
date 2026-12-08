@@ -6,7 +6,7 @@ Live: https://praveen7512.github.io/kotlin-swift-cheatsheet/
 ## What's inside
 
 - **Quick symbol map**: Kotlin symbols mapped to their Swift equivalents (`val` → `let`, `?:` → `??`, and so on)
-- **15 topics**: variables, types and collections, optionals, control flow, functions, closures, structs vs classes,
+- **29 topics** (15 language topics + 14 Compose vs SwiftUI deep-dive sections): variables, types and collections, optionals, control flow, functions, closures, structs vs classes,
   protocols, enums, generics, error handling, coroutines vs async/await, visibility, ARC, Compose vs SwiftUI
 - **Top 10 gotchas for Kotlin devs**
 - Search (press `/` to focus), a sticky table of contents, back-to-top, copy buttons, and syntax highlighting
@@ -22,7 +22,7 @@ assets/highlight-dark.min.css # GitHub Dark syntax theme
 .nojekyll                     # tells GitHub Pages to serve files as-is
 ```
 
-This is a plain static site. It has no build step and no dependencies, and it uses no canvas kit.
+`build/gen.py` regenerates `index.html` from the canvas Page source (local copy `.source.canvas.tsx`, not committed). This is a plain static site. It has no build step and no dependencies, and it uses no canvas kit.
 
 ## Run locally
 

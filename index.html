@@ -90,6 +90,11 @@ ol.gotchas li::marker{color:var(--warn);font-weight:700}
 
 footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.88rem}
 
+.toc-group{margin:12px 0 4px;padding:4px 10px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--swift);border-top:1px solid var(--border)}
+.group-banner{margin:34px 0 22px;padding:20px 22px;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,rgba(180,140,255,.12),rgba(255,159,90,.12))}
+.group-banner h2{margin:0 0 6px;font-size:1.5rem}
+.group-banner p{margin:0;color:var(--muted)}
+
 @media (max-width:980px){
   .layout{grid-template-columns:1fr;gap:16px}
   .sidebar{display:none}
@@ -139,6 +144,21 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
       <li><a href="#visibility" data-toc="visibility">13. Visibility modifiers</a></li>
       <li><a href="#memory" data-toc="memory">14. Memory: GC vs ARC</a></li>
       <li><a href="#ui" data-toc="ui">15. Android vs iOS UI: Compose vs SwiftUI</a></li>
+      <li class="toc-group">Compose vs SwiftUI (deep dive)</li>
+      <li><a href="#compose-basics" data-toc="compose-basics">16. Compose vs SwiftUI: Composable vs View, body &amp; previews</a></li>
+      <li><a href="#compose-layouts" data-toc="compose-layouts">17. Compose vs SwiftUI: Layouts (Column/Row/Box)</a></li>
+      <li><a href="#compose-modifiers" data-toc="compose-modifiers">18. Compose vs SwiftUI: Modifiers &amp; order</a></li>
+      <li><a href="#compose-components" data-toc="compose-components">19. Compose vs SwiftUI: Basic components</a></li>
+      <li><a href="#compose-state" data-toc="compose-state">20. Compose vs SwiftUI: State, hoisting &amp; derived state</a></li>
+      <li><a href="#compose-viewmodel" data-toc="compose-viewmodel">21. Compose vs SwiftUI: ViewModel, StateFlow &amp; Observable</a></li>
+      <li><a href="#compose-lists" data-toc="compose-lists">22. Compose vs SwiftUI: Lists &amp; grids</a></li>
+      <li><a href="#compose-navigation" data-toc="compose-navigation">23. Compose vs SwiftUI: Navigation, tabs, dialogs &amp; sheets</a></li>
+      <li><a href="#compose-effects" data-toc="compose-effects">24. Compose vs SwiftUI: Side effects &amp; lifecycle</a></li>
+      <li><a href="#compose-theming" data-toc="compose-theming">25. Compose vs SwiftUI: Theming, colors &amp; dark mode</a></li>
+      <li><a href="#compose-animations" data-toc="compose-animations">26. Compose vs SwiftUI: Animations</a></li>
+      <li><a href="#compose-images" data-toc="compose-images">27. Compose vs SwiftUI: Loading images from URL</a></li>
+      <li><a href="#compose-performance" data-toc="compose-performance">28. Compose vs SwiftUI: Recomposition &amp; performance</a></li>
+      <li><a href="#compose-todo" data-toc="compose-todo">29. Compose vs SwiftUI: Mini project (todo list add/delete)</a></li>
       <li><a href="#gotchas" data-toc="gotchas">Top 10 gotchas for Kotlin devs</a></li>
     </ul>
   </aside>
@@ -147,8 +167,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
     <div class="hero">
       <h1>Kotlin → Swift Cheatsheet</h1>
       <p>Kotlin aati hai, toh Swift ko usi se map karke seekho. Har section mein Kotlin aur Swift ka code saath-saath hai, aur neeche ek Hinglish gotcha note.</p>
-      <div class="legend"><span class="pill">15 topics</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
-      <p id="status" aria-live="polite">15 topics + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.</p>
+      <div class="legend"><span class="pill">29 topics</span><span class="pill">14 Compose vs SwiftUI</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
+      <p id="status" aria-live="polite">29 topics (14 Compose vs SwiftUI) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.</p>
     </div>
 
     <details class="toc-mobile" data-only-empty>
@@ -170,6 +190,21 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
       <li><a href="#visibility" data-toc="visibility">13. Visibility modifiers</a></li>
       <li><a href="#memory" data-toc="memory">14. Memory: GC vs ARC</a></li>
       <li><a href="#ui" data-toc="ui">15. Android vs iOS UI: Compose vs SwiftUI</a></li>
+      <li class="toc-group">Compose vs SwiftUI (deep dive)</li>
+      <li><a href="#compose-basics" data-toc="compose-basics">16. Compose vs SwiftUI: Composable vs View, body &amp; previews</a></li>
+      <li><a href="#compose-layouts" data-toc="compose-layouts">17. Compose vs SwiftUI: Layouts (Column/Row/Box)</a></li>
+      <li><a href="#compose-modifiers" data-toc="compose-modifiers">18. Compose vs SwiftUI: Modifiers &amp; order</a></li>
+      <li><a href="#compose-components" data-toc="compose-components">19. Compose vs SwiftUI: Basic components</a></li>
+      <li><a href="#compose-state" data-toc="compose-state">20. Compose vs SwiftUI: State, hoisting &amp; derived state</a></li>
+      <li><a href="#compose-viewmodel" data-toc="compose-viewmodel">21. Compose vs SwiftUI: ViewModel, StateFlow &amp; Observable</a></li>
+      <li><a href="#compose-lists" data-toc="compose-lists">22. Compose vs SwiftUI: Lists &amp; grids</a></li>
+      <li><a href="#compose-navigation" data-toc="compose-navigation">23. Compose vs SwiftUI: Navigation, tabs, dialogs &amp; sheets</a></li>
+      <li><a href="#compose-effects" data-toc="compose-effects">24. Compose vs SwiftUI: Side effects &amp; lifecycle</a></li>
+      <li><a href="#compose-theming" data-toc="compose-theming">25. Compose vs SwiftUI: Theming, colors &amp; dark mode</a></li>
+      <li><a href="#compose-animations" data-toc="compose-animations">26. Compose vs SwiftUI: Animations</a></li>
+      <li><a href="#compose-images" data-toc="compose-images">27. Compose vs SwiftUI: Loading images from URL</a></li>
+      <li><a href="#compose-performance" data-toc="compose-performance">28. Compose vs SwiftUI: Recomposition &amp; performance</a></li>
+      <li><a href="#compose-todo" data-toc="compose-todo">29. Compose vs SwiftUI: Mini project (todo list add/delete)</a></li>
       <li><a href="#gotchas" data-toc="gotchas">Top 10 gotchas for Kotlin devs</a></li>
       </ul>
     </details>
@@ -195,6 +230,15 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
         <tr><td>GC</td><td>ARC</td></tr>
         <tr><td><code>@Composable</code></td><td><code>View</code></td></tr>
         <tr><td><code>remember { mutableStateOf() }</code></td><td><code>@State</code></td></tr>
+        <tr><td><code>@Preview</code></td><td><code>#Preview</code> (Xcode 15+)</td></tr>
+        <tr><td><code>Column</code> / <code>Row</code> / <code>Box</code></td><td><code>VStack</code> / <code>HStack</code> / <code>ZStack</code></td></tr>
+        <tr><td><code>Modifier.padding()</code></td><td><code>.padding()</code></td></tr>
+        <tr><td><code>rememberSaveable</code></td><td><code>@SceneStorage</code></td></tr>
+        <tr><td>hoisted state + callback</td><td><code>@Binding</code> (<code>$value</code>)</td></tr>
+        <tr><td><code>LazyColumn</code></td><td><code>List</code> / <code>LazyVStack</code></td></tr>
+        <tr><td><code>NavHost</code> / <code>NavController</code></td><td><code>NavigationStack</code> + <code>path</code></td></tr>
+        <tr><td><code>LaunchedEffect(key)</code></td><td><code>.task(id:)</code></td></tr>
+        <tr><td>Coil <code>AsyncImage</code></td><td><code>AsyncImage</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -893,6 +937,819 @@ NavigationStack {
   <p class="note"><span class="note-label">Note</span> <code>@Composable</code> function = <code>View</code> struct ka <code>body</code>. <code>remember { mutableStateOf() }</code> = <code>@State</code>. <code>ViewModel</code> + <code>StateFlow</code> = <code>@Observable</code> class (iOS 17+; purana tareeka <code>ObservableObject</code> + <code>@Published</code>). <code>Column</code>/<code>Row</code>/<code>Box</code> = <code>VStack</code>/<code>HStack</code>/<code>ZStack</code>, Compose ka <code>Modifier.padding()</code> = SwiftUI ka <code>.padding()</code> (dono mein order matter karta hai). Gradle dependencies = SPM packages (Xcode mein File &gt; Add Package Dependencies). <code>Activity</code> lifecycle ki jagah SwiftUI mein <code>App</code> + <code>Scene</code> hai, aur <code>scenePhase</code> (<code>active</code>/<code>inactive</code>/<code>background</code>) se app ki state milti hai.</p>
 </section>
 
+<div class="group-banner" id="compose-vs-swiftui" data-only-empty>
+  <h2>Jetpack Compose vs SwiftUI: deep dive</h2>
+  <p>Compose (BOM 2024+, Material3) aur SwiftUI (iOS 17+) ka poora side-by-side comparison: basics, layouts, modifiers, components, state, ViewModel, lists, navigation, side effects, theming, animations, image loading, performance, aur ek mini todo app.</p>
+</div>
+
+<section class="card topic" id="compose-basics" data-search="compose vs swiftui: composable vs view, body &amp; previews compose swiftui composable view struct body preview @preview #preview previewprovider xcode 15 parameters modifier default compose mein ui ek `@composable` function hota hai, swiftui mein `view` protocol wala `struct` jiska `body` computed property ui batati hai. preview ke liye compose `@preview`, swiftui `#preview` (xcode 15+; purana `previewprovider`). compose mein `modifier: modifier = modifier` parameter convention hai, swiftui mein bahar se `.padding()` jaisa modifier lagate hain.">
+  <h2><a class="anchor" href="#compose-basics">16. Compose vs SwiftUI: Composable vs View, body &amp; previews</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier) {
+    Text(
+        text = &quot;Hello, $name!&quot;,
+        modifier = modifier.padding(16.dp),
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun GreetingPreview() {
+    Greeting(name = &quot;Praveen&quot;)
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">struct Greeting: View {
+    let name: String
+
+    var body: some View {
+        Text(&quot;Hello, \(name)!&quot;)
+            .padding(16)
+    }
+}
+
+#Preview {                  // Xcode 15+
+    Greeting(name: &quot;Praveen&quot;)
+}
+
+// purana tareeka (Xcode 14 tak):
+struct Greeting_Previews: PreviewProvider {
+    static var previews: some View {
+        Greeting(name: &quot;Praveen&quot;)
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose mein UI ek <code>@Composable</code> function hota hai, SwiftUI mein <code>View</code> protocol wala <code>struct</code> jiska <code>body</code> computed property UI batati hai. Preview ke liye Compose <code>@Preview</code>, SwiftUI <code>#Preview</code> (Xcode 15+; purana <code>PreviewProvider</code>). Compose mein <code>modifier: Modifier = Modifier</code> parameter convention hai, SwiftUI mein bahar se <code>.padding()</code> jaisa modifier lagate hain.</p>
+</section>
+
+<section class="card topic" id="compose-layouts" data-search="compose vs swiftui: layouts (column/row/box) compose swiftui layout column row box vstack hstack zstack spacer alignment arrangement verticalarrangement horizontalalignment spacedby weight frame maxwidth infinity layoutpriority fillmaxsize `column`/`row`/`box` = `vstack`/`hstack`/`zstack`, aur compose ka `verticalarrangement` + `horizontalalignment` = swiftui ka `spacing` + `alignment`. compose `modifier.weight(1f)` bachi hui jagah baant-ta hai, swiftui mein wahi kaam aksar `.frame(maxwidth: .infinity)` karta hai; `.layoutpriority()` tab kaam aata hai jab space kam pade aur decide karna ho kaunsa view pehle jagah le.">
+  <h2><a class="anchor" href="#compose-layouts">17. Compose vs SwiftUI: Layouts (Column/Row/Box)</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">Column(
+    modifier = Modifier.fillMaxSize().padding(16.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+) {
+    Text(&quot;Title&quot;)
+    Spacer(Modifier.height(8.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(&quot;Left&quot;, modifier = Modifier.weight(1f))
+        Text(&quot;Right&quot;)
+    }
+}
+
+Box(
+    modifier = Modifier.size(120.dp),
+    contentAlignment = Alignment.Center,
+) {
+    Text(&quot;Centered overlay&quot;)
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">VStack(alignment: .center, spacing: 12) {
+    Text(&quot;Title&quot;)
+    Spacer().frame(height: 8)
+    HStack {
+        Text(&quot;Left&quot;)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        Text(&quot;Right&quot;)
+    }
+}
+.padding(16)
+.frame(maxWidth: .infinity, maxHeight: .infinity)
+
+ZStack(alignment: .center) {
+    Text(&quot;Centered overlay&quot;)
+}
+.frame(width: 120, height: 120)</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> <code>Column</code>/<code>Row</code>/<code>Box</code> = <code>VStack</code>/<code>HStack</code>/<code>ZStack</code>, aur Compose ka <code>verticalArrangement</code> + <code>horizontalAlignment</code> = SwiftUI ka <code>spacing</code> + <code>alignment</code>. Compose <code>Modifier.weight(1f)</code> bachi hui jagah baant-ta hai, SwiftUI mein wahi kaam aksar <code>.frame(maxWidth: .infinity)</code> karta hai; <code>.layoutPriority()</code> tab kaam aata hai jab space kam pade aur decide karna ho kaunsa view pehle jagah le.</p>
+</section>
+
+<section class="card topic" id="compose-modifiers" data-search="compose vs swiftui: modifiers &amp; order compose swiftui modifier order padding background clip clipshape border size frame clickable ontapgesture button roundedcornershape dono mein modifier ka order matter karta hai, kyunki har modifier pichhle result ko wrap karta hai. compose `modifier.size()` = swiftui `.frame(width:height:)`, compose `clickable { }` = swiftui `.ontapgesture { }` (ya seedha `button`). compose `modifier` ek object hai jo parameter mein jaata hai, swiftui mein modifiers chained methods hain.">
+  <h2><a class="anchor" href="#compose-modifiers">18. Compose vs SwiftUI: Modifiers &amp; order</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">Text(
+    text = &quot;Hello&quot;,
+    modifier = Modifier
+        .padding(16.dp)          // background se pehle = bahar padding
+        .background(Color(0xFF6750A4))
+        .clip(RoundedCornerShape(12.dp))
+        .border(1.dp, Color.White, RoundedCornerShape(12.dp))
+        .size(160.dp)
+        .clickable { println(&quot;tap&quot;) },
+)
+
+// ulta order: padding andar hai, background poore box pe dikhega
+Modifier
+    .background(Color.Red)
+    .padding(8.dp)</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">Text(&quot;Hello&quot;)
+    .padding(16)                 // background se pehle = bahar padding
+    .background(Color.purple)
+    .clipShape(RoundedRectangle(cornerRadius: 12))
+    .overlay(
+        RoundedRectangle(cornerRadius: 12)
+            .stroke(Color.white, lineWidth: 1)
+    )
+    .frame(width: 160, height: 160)
+    .onTapGesture { print(&quot;tap&quot;) }
+
+// ulta order: padding andar hai, background poore box pe dikhega
+Text(&quot;Hello&quot;)
+    .background(Color.red)
+    .padding(8)</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Dono mein modifier ka order matter karta hai, kyunki har modifier pichhle result ko wrap karta hai. Compose <code>Modifier.size()</code> = SwiftUI <code>.frame(width:height:)</code>, Compose <code>clickable { }</code> = SwiftUI <code>.onTapGesture { }</code> (ya seedha <code>Button</code>). Compose <code>Modifier</code> ek object hai jo parameter mein jaata hai, SwiftUI mein modifiers chained methods hain.</p>
+</section>
+
+<section class="card topic" id="compose-components" data-search="compose vs swiftui: basic components compose swiftui text image button textfield outlinedtextfield toggle switch slider icon sf symbols systemname material icons painterresource compose ke components value + `onvaluechange` callback lete hain, swiftui ke components `binding` (`$name`) lete hain. compose mein material `icon` ke liye `icons.filled.*` (alag dependency `material-icons`), swiftui mein sf symbols `image(systemname: &quot;heart.fill&quot;)` built-in hain. compose ka `switch` = swiftui ka `toggle`.">
+  <h2><a class="anchor" href="#compose-components">19. Compose vs SwiftUI: Basic components</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">Text(&quot;Title&quot;, style = MaterialTheme.typography.headlineSmall)
+
+Image(
+    painter = painterResource(R.drawable.logo),
+    contentDescription = &quot;Logo&quot;,
+)
+
+Button(onClick = { save() }) {
+    Text(&quot;Save&quot;)
+}
+
+var name by remember { mutableStateOf(&quot;&quot;) }
+OutlinedTextField(
+    value = name,
+    onValueChange = { name = it },
+    label = { Text(&quot;Name&quot;) },
+)
+
+var enabled by remember { mutableStateOf(true) }
+Switch(checked = enabled, onCheckedChange = { enabled = it })
+
+var volume by remember { mutableFloatStateOf(0.5f) }
+Slider(value = volume, onValueChange = { volume = it })
+
+Icon(Icons.Filled.Favorite, contentDescription = &quot;Favorite&quot;)</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">Text(&quot;Title&quot;)
+    .font(.headline)
+
+Image(&quot;logo&quot;)                     // asset catalog
+
+Button(&quot;Save&quot;) { save() }
+
+@State private var name = &quot;&quot;
+TextField(&quot;Name&quot;, text: $name)
+    .textFieldStyle(.roundedBorder)
+
+@State private var enabled = true
+Toggle(&quot;Enabled&quot;, isOn: $enabled)
+
+@State private var volume = 0.5
+Slider(value: $volume, in: 0...1)
+
+Image(systemName: &quot;heart.fill&quot;)   // SF Symbol</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose ke components value + <code>onValueChange</code> callback lete hain, SwiftUI ke components <code>Binding</code> (<code>$name</code>) lete hain. Compose mein Material <code>Icon</code> ke liye <code>Icons.Filled.*</code> (alag dependency <code>material-icons</code>), SwiftUI mein SF Symbols <code>Image(systemName: &quot;heart.fill&quot;)</code> built-in hain. Compose ka <code>Switch</code> = SwiftUI ka <code>Toggle</code>.</p>
+</section>
+
+<section class="card topic" id="compose-state" data-search="compose vs swiftui: state, hoisting &amp; derived state compose swiftui state remember mutablestateof remembersaveable scene storage hosting hoisting binding @binding derivedstateof computed property by delegate unidirectional compose `remember { mutablestateof() }` = swiftui `@state`, aur `remembersaveable` lagbhag `@scenestorage` jaisa hai (lekin `remembersaveable` process death pe bhi bachta hai, `@scenestorage` scene ki saved state mein). state hoisting dono mein same idea hai: child ko value aur callback do; swiftui mein two-way ke liye `@binding` + `$` hai. compose `derivedstateof` = swiftui computed property.">
+  <h2><a class="anchor" href="#compose-state">20. Compose vs SwiftUI: State, hoisting &amp; derived state</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">@Composable
+fun CounterScreen() {
+    var count by remember { mutableStateOf(0) }       // rotation pe reset
+    var draft by rememberSaveable { mutableStateOf(&quot;&quot;) } // config change survive
+
+    val doubled by remember {
+        derivedStateOf { count * 2 }
+    }
+
+    // state hoisting: child sirf value + callback leta hai
+    CounterButton(count = count, onIncrement = { count++ })
+    Text(&quot;Doubled: $doubled, draft: $draft&quot;)
+}
+
+@Composable
+fun CounterButton(count: Int, onIncrement: () -&gt; Unit) {
+    Button(onClick = onIncrement) { Text(&quot;Count: $count&quot;) }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">struct CounterScreen: View {
+    @State private var count = 0
+    @SceneStorage(&quot;draft&quot;) private var draft = &quot;&quot;   // scene restore pe wapas
+
+    var doubled: Int { count * 2 }                  // computed property
+
+    var body: some View {
+        VStack {
+            CounterButton(count: count) { count += 1 }
+            Text(&quot;Doubled: \(doubled), draft: \(draft)&quot;)
+        }
+    }
+}
+
+struct CounterButton: View {
+    let count: Int
+    let onIncrement: () -&gt; Void
+
+    var body: some View {
+        Button(&quot;Count: \(count)&quot;, action: onIncrement)
+    }
+}
+
+struct NameField: View {
+    @Binding var name: String      // parent ke @State ka reference
+    var body: some View {
+        TextField(&quot;Name&quot;, text: $name)
+    }
+}
+// parent: NameField(name: $name)</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose <code>remember { mutableStateOf() }</code> = SwiftUI <code>@State</code>, aur <code>rememberSaveable</code> lagbhag <code>@SceneStorage</code> jaisa hai (lekin <code>rememberSaveable</code> process death pe bhi bachta hai, <code>@SceneStorage</code> scene ki saved state mein). State hoisting dono mein same idea hai: child ko value aur callback do; SwiftUI mein two-way ke liye <code>@Binding</code> + <code>$</code> hai. Compose <code>derivedStateOf</code> = SwiftUI computed property.</p>
+</section>
+
+<section class="card topic" id="compose-viewmodel" data-search="compose vs swiftui: viewmodel, stateflow &amp; observable compose swiftui viewmodel stateflow mutablestateflow collectasstatewithlifecycle observable ios 17 observableobject published stateobject observedobject environment environmentobject compositionlocal hilt dependency injection bindable compose `viewmodel` + `stateflow` + `collectasstatewithlifecycle()` = swiftui `@observable` class (ios 17+) jise view `@state` mein rakhta hai; purana swiftui tareeka `observableobject` + `@published` + `@stateobject`/`@observedobject`. shared values ke liye compose `compositionlocal` (di ke liye hilt) = swiftui `@environment(model.self)` (ios 17+) ya purana `@environmentobject`.">
+  <h2><a class="anchor" href="#compose-viewmodel">21. Compose vs SwiftUI: ViewModel, StateFlow &amp; Observable</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">class CounterViewModel : ViewModel() {
+    private val _count = MutableStateFlow(0)
+    val count: StateFlow&lt;Int&gt; = _count.asStateFlow()
+
+    fun increment() {
+        _count.update { it + 1 }
+    }
+}
+
+@Composable
+fun CounterScreen(vm: CounterViewModel = viewModel()) {
+    val count by vm.count.collectAsStateWithLifecycle()
+    Button(onClick = vm::increment) {
+        Text(&quot;Count: $count&quot;)
+    }
+}
+
+// CompositionLocal: tree ke neeche value pass karna
+val LocalUserName = compositionLocalOf { &quot;Guest&quot; }
+
+@Composable
+fun Profile() {
+    val user = LocalUserName.current
+    Text(&quot;Hi $user&quot;)
+}
+// CompositionLocalProvider(LocalUserName provides &quot;Praveen&quot;) { Profile() }</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">@Observable                       // iOS 17+
+final class CounterModel {
+    var count = 0
+    func increment() { count += 1 }
+}
+
+struct CounterScreen: View {
+    @State private var model = CounterModel()   // owner rakhta hai
+
+    var body: some View {
+        Button(&quot;Count: \(model.count)&quot;) {
+            model.increment()
+        }
+    }
+}
+
+// purana tareeka (iOS 13+):
+final class LegacyModel: ObservableObject {
+    @Published var count = 0
+}
+// @StateObject private var model = LegacyModel()   // owner
+// @ObservedObject var model: LegacyModel           // bahar se mila
+
+// environment se shared object (iOS 17+):
+struct Profile: View {
+    @Environment(CounterModel.self) private var model
+    var body: some View { Text(&quot;Count: \(model.count)&quot;) }
+}
+// parent: ContentView().environment(model)</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose <code>ViewModel</code> + <code>StateFlow</code> + <code>collectAsStateWithLifecycle()</code> = SwiftUI <code>@Observable</code> class (iOS 17+) jise view <code>@State</code> mein rakhta hai; purana SwiftUI tareeka <code>ObservableObject</code> + <code>@Published</code> + <code>@StateObject</code>/<code>@ObservedObject</code>. Shared values ke liye Compose <code>CompositionLocal</code> (DI ke liye Hilt) = SwiftUI <code>@Environment(Model.self)</code> (iOS 17+) ya purana <code>@EnvironmentObject</code>.</p>
+</section>
+
+<section class="card topic" id="compose-lists" data-search="compose vs swiftui: lists &amp; grids compose swiftui list lazycolumn lazyrow lazyverticalgrid items key identifiable foreach lazyvstack lazyhstack lazyvgrid griditem gridcells swipe delete ondelete compose `lazycolumn`/`lazyrow`/`lazyverticalgrid` = swiftui `list` ya `scrollview` + `lazyvstack`/`lazyhstack`/`lazyvgrid`. compose mein `items(..., key = { it.id })` se stable key dete ho, swiftui mein `identifiable` ka `id` (ya `foreach(users, id: \.id)`). swiftui `list` mein swipe-to-delete `.ondelete` built-in hai, compose mein khud banana padta hai.">
+  <h2><a class="anchor" href="#compose-lists">22. Compose vs SwiftUI: Lists &amp; grids</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">LazyColumn {
+    items(users, key = { it.id }) { user -&gt;
+        Text(user.name)
+    }
+}
+
+LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    items(users, key = { it.id }) { user -&gt;
+        Text(user.name)
+    }
+}
+
+LazyVerticalGrid(columns = GridCells.Fixed(2)) {
+    items(users, key = { it.id }) { user -&gt;
+        Text(user.name)
+    }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">List(users) { user in          // User: Identifiable
+    Text(user.name)
+}
+
+ScrollView {
+    LazyVStack {
+        ForEach(users) { user in
+            Text(user.name)
+        }
+    }
+}
+
+ScrollView(.horizontal) {
+    LazyHStack(spacing: 8) {
+        ForEach(users) { user in
+            Text(user.name)
+        }
+    }
+}
+
+LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())]) {
+    ForEach(users) { user in
+        Text(user.name)
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose <code>LazyColumn</code>/<code>LazyRow</code>/<code>LazyVerticalGrid</code> = SwiftUI <code>List</code> ya <code>ScrollView</code> + <code>LazyVStack</code>/<code>LazyHStack</code>/<code>LazyVGrid</code>. Compose mein <code>items(..., key = { it.id })</code> se stable key dete ho, SwiftUI mein <code>Identifiable</code> ka <code>id</code> (ya <code>ForEach(users, id: \.id)</code>). SwiftUI <code>List</code> mein swipe-to-delete <code>.onDelete</code> built-in hai, Compose mein khud banana padta hai.</p>
+</section>
+
+<section class="card topic" id="compose-navigation" data-search="compose vs swiftui: navigation, tabs, dialogs &amp; sheets compose swiftui navigation navhost navcontroller remembernavcontroller navigationstack navigationlink navigationdestination path tabview bottom nav navigationbar navigationbaritem alertdialog dialog alert sheet bottomsheet modalbottomsheet confirmationdialog compose `navhost` + `navcontroller` = swiftui `navigationstack` + `navigationlink(value:)` + `.navigationdestination(for:)`; programmatic stack ke liye swiftui mein `path` binding hai. bottom nav `navigationbar`/`navigationbaritem` = `tabview` + `.tabitem`. `alertdialog` = `.alert`, `modalbottomsheet` = `.sheet`, options wala dialog = `.confirmationdialog`.">
+  <h2><a class="anchor" href="#compose-navigation">23. Compose vs SwiftUI: Navigation, tabs, dialogs &amp; sheets</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">@Composable
+fun AppNav() {
+    val nav = rememberNavController()
+    NavHost(navController = nav, startDestination = &quot;home&quot;) {
+        composable(&quot;home&quot;) {
+            HomeScreen(onOpen = { id -&gt; nav.navigate(&quot;detail/$id&quot;) })
+        }
+        composable(&quot;detail/{id}&quot;) { entry -&gt;
+            DetailScreen(id = entry.arguments?.getString(&quot;id&quot;))
+        }
+    }
+}
+
+// bottom navigation (Material3)
+NavigationBar {
+    NavigationBarItem(
+        selected = tab == 0,
+        onClick = { tab = 0 },
+        icon = { Icon(Icons.Filled.Home, contentDescription = &quot;Home&quot;) },
+        label = { Text(&quot;Home&quot;) },
+    )
+}
+
+if (showDialog) {
+    AlertDialog(
+        onDismissRequest = { showDialog = false },
+        title = { Text(&quot;Delete?&quot;) },
+        confirmButton = {
+            TextButton(onClick = { showDialog = false }) { Text(&quot;OK&quot;) }
+        },
+    )
+}
+
+if (showSheet) {
+    ModalBottomSheet(onDismissRequest = { showSheet = false }) {
+        Text(&quot;Sheet content&quot;)
+    }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">NavigationStack {
+    List(items) { item in
+        NavigationLink(item.title, value: item)
+    }
+    .navigationDestination(for: Item.self) { item in
+        DetailScreen(item: item)
+    }
+}
+
+// programmatic navigation: path
+@State private var path: [Item] = []
+NavigationStack(path: $path) {
+    HomeScreen()
+        .navigationDestination(for: Item.self) { item in
+            DetailScreen(item: item)
+        }
+}
+// path.append(item)  -&gt; push,  path.removeLast() -&gt; pop
+
+TabView {
+    HomeScreen()
+        .tabItem { Label(&quot;Home&quot;, systemImage: &quot;house&quot;) }
+    SettingsScreen()
+        .tabItem { Label(&quot;Settings&quot;, systemImage: &quot;gear&quot;) }
+}
+
+HomeScreen()
+    .alert(&quot;Delete?&quot;, isPresented: $showDialog) {
+        Button(&quot;OK&quot;) { }
+    }
+    .sheet(isPresented: $showSheet) {
+        Text(&quot;Sheet content&quot;)
+    }
+    .confirmationDialog(&quot;Options&quot;, isPresented: $showConfirm) {
+        Button(&quot;Delete&quot;, role: .destructive) { }
+    }</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose <code>NavHost</code> + <code>NavController</code> = SwiftUI <code>NavigationStack</code> + <code>NavigationLink(value:)</code> + <code>.navigationDestination(for:)</code>; programmatic stack ke liye SwiftUI mein <code>path</code> binding hai. Bottom nav <code>NavigationBar</code>/<code>NavigationBarItem</code> = <code>TabView</code> + <code>.tabItem</code>. <code>AlertDialog</code> = <code>.alert</code>, <code>ModalBottomSheet</code> = <code>.sheet</code>, options wala dialog = <code>.confirmationDialog</code>.</p>
+</section>
+
+<section class="card topic" id="compose-effects" data-search="compose vs swiftui: side effects &amp; lifecycle compose swiftui side effect launched effect launchedeffect disposableeffect remembercoroutinescope task onappear ondisappear onchange lifecycle cancel coroutine compose `launchedeffect(key)` = swiftui `.task(id:)`, dono key badalne ya screen hatne pe kaam cancel karte hain. `disposableeffect` + `ondispose` = `.onappear`/`.ondisappear` ka joda; `remembercoroutinescope()` = click handler ke andar `task { }`. swiftui ka naya `.onchange(of:) { old, new in }` ios 17+ hai.">
+  <h2><a class="anchor" href="#compose-effects">24. Compose vs SwiftUI: Side effects &amp; lifecycle</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">@Composable
+fun Profile(userId: String) {
+    var user by remember { mutableStateOf&lt;User?&gt;(null) }
+
+    LaunchedEffect(userId) {
+        user = api.load(userId)      // key badle toh purana cancel
+    }
+
+    DisposableEffect(userId) {
+        val listener = subscribe(userId)
+        onDispose { listener.cancel() }
+    }
+
+    val scope = rememberCoroutineScope()
+    Button(onClick = {
+        scope.launch { api.refresh() }
+    }) {
+        Text(user?.name ?: &quot;Loading...&quot;)
+    }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">struct Profile: View {
+    let userId: String
+    @State private var user: User?
+
+    var body: some View {
+        Button(user?.name ?? &quot;Loading...&quot;) {
+            Task { await api.refresh() }   // event handler se async kaam
+        }
+        .task(id: userId) {                // disappear / id change pe cancel
+            user = try? await api.load(userId)
+        }
+        .onAppear { subscribe(userId) }
+        .onDisappear { unsubscribe(userId) }
+        .onChange(of: userId) { old, new in   // iOS 17+
+            print(old, new)
+        }
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose <code>LaunchedEffect(key)</code> = SwiftUI <code>.task(id:)</code>, dono key badalne ya screen hatne pe kaam cancel karte hain. <code>DisposableEffect</code> + <code>onDispose</code> = <code>.onAppear</code>/<code>.onDisappear</code> ka joda; <code>rememberCoroutineScope()</code> = click handler ke andar <code>Task { }</code>. SwiftUI ka naya <code>.onChange(of:) { old, new in }</code> iOS 17+ hai.</p>
+</section>
+
+<section class="card topic" id="compose-theming" data-search="compose vs swiftui: theming, colors &amp; dark mode compose swiftui theme theming materialtheme colorscheme darkcolorscheme lightcolorscheme issystemindarktheme typography tint font foregroundstyle colorscheme preferredcolorscheme dark mode dynamic color compose mein theming `materialtheme(colorscheme = ...)` se hoti hai aur colors `materialtheme.colorscheme.primary` se padhte ho; swiftui mein built-in semantic styles hain (`.font(.title)`, `.foregroundstyle`, `.tint`). dark mode compose `issystemindarktheme()` se khud choose karta hai, swiftui system follow karta hai aur `@environment(\.colorscheme)` se pata chalta hai; force karna ho toh `.preferredcolorscheme(.dark)`.">
+  <h2><a class="anchor" href="#compose-theming">25. Compose vs SwiftUI: Theming, colors &amp; dark mode</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">@Composable
+fun AppTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -&gt; Unit,
+) {
+    val colors = if (darkTheme) darkColorScheme() else lightColorScheme()
+    MaterialTheme(colorScheme = colors) {
+        content()
+    }
+}
+
+@Composable
+fun Title() {
+    Text(
+        text = &quot;Hello&quot;,
+        color = MaterialTheme.colorScheme.primary,
+        style = MaterialTheme.typography.headlineMedium,
+    )
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">struct Title: View {
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        Text(&quot;Hello&quot;)
+            .font(.title)
+            .foregroundStyle(Color.accentColor)
+            .tint(.blue)
+    }
+}
+
+// poore app ko dark force karna:
+ContentView()
+    .preferredColorScheme(.dark)</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose mein theming <code>MaterialTheme(colorScheme = ...)</code> se hoti hai aur colors <code>MaterialTheme.colorScheme.primary</code> se padhte ho; SwiftUI mein built-in semantic styles hain (<code>.font(.title)</code>, <code>.foregroundStyle</code>, <code>.tint</code>). Dark mode Compose <code>isSystemInDarkTheme()</code> se khud choose karta hai, SwiftUI system follow karta hai aur <code>@Environment(\.colorScheme)</code> se pata chalta hai; force karna ho toh <code>.preferredColorScheme(.dark)</code>.</p>
+</section>
+
+<section class="card topic" id="compose-animations" data-search="compose vs swiftui: animations compose swiftui animation animateddpasstate animatedvisibility withanimation animation value transition animatedcontent visibility compose `animatedpasstate` target value ki taraf khud animate karta hai, swiftui mein `withanimation { }` state change ko animate karta hai ya `.animation(.default, value:)` modifier lagta hai. `animatedvisibility` = `if` condition + `.transition(.opacity)` (animation ke andar state badlo).">
+  <h2><a class="anchor" href="#compose-animations">26. Compose vs SwiftUI: Animations</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">var big by remember { mutableStateOf(false) }
+val size by animateDpAsState(
+    targetValue = if (big) 120.dp else 60.dp,
+    label = &quot;size&quot;,
+)
+
+Box(
+    modifier = Modifier
+        .size(size)
+        .background(Color.Blue)
+        .clickable { big = !big },
+)
+
+AnimatedVisibility(visible = big) {
+    Text(&quot;Now visible&quot;)
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">struct AnimatedBox: View {
+    @State private var big = false
+
+    var body: some View {
+        VStack {
+            Rectangle()
+                .fill(Color.blue)
+                .frame(width: big ? 120 : 60,
+                       height: big ? 120 : 60)
+                .animation(.default, value: big)
+                .onTapGesture {
+                    withAnimation { big.toggle() }
+                }
+
+            if big {
+                Text(&quot;Now visible&quot;)
+                    .transition(.opacity)
+            }
+        }
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose <code>animateDpAsState</code> target value ki taraf khud animate karta hai, SwiftUI mein <code>withAnimation { }</code> state change ko animate karta hai ya <code>.animation(.default, value:)</code> modifier lagta hai. <code>AnimatedVisibility</code> = <code>if</code> condition + <code>.transition(.opacity)</code> (animation ke andar state badlo).</p>
+</section>
+
+<section class="card topic" id="compose-images" data-search="compose vs swiftui: loading images from url compose swiftui image loading coil asyncimage url phase placeholder progressview contentscale resizable scaledtofill compose mein url se image ke liye coil library ka `asyncimage` chahiye, swiftui mein `asyncimage` built-in hai aur `phase` (`.empty`/`.success`/`.failure`) se placeholder aur error dikhate ho. coil mein caching aur placeholders zyada configurable hain.">
+  <h2><a class="anchor" href="#compose-images">27. Compose vs SwiftUI: Loading images from URL</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">// Coil (io.coil-kt:coil-compose)
+AsyncImage(
+    model = &quot;https://example.com/photo.png&quot;,
+    contentDescription = &quot;Photo&quot;,
+    modifier = Modifier.size(96.dp),
+    contentScale = ContentScale.Crop,
+)</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">// built-in SwiftUI AsyncImage
+AsyncImage(url: URL(string: &quot;https://example.com/photo.png&quot;)) { phase in
+    switch phase {
+    case .success(let image):
+        image
+            .resizable()
+            .scaledToFill()
+    case .failure:
+        Image(systemName: &quot;photo&quot;)
+    case .empty:
+        ProgressView()
+    @unknown default:
+        EmptyView()
+    }
+}
+.frame(width: 96, height: 96)
+.clipped()</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose mein URL se image ke liye Coil library ka <code>AsyncImage</code> chahiye, SwiftUI mein <code>AsyncImage</code> built-in hai aur <code>phase</code> (<code>.empty</code>/<code>.success</code>/<code>.failure</code>) se placeholder aur error dikhate ho. Coil mein caching aur placeholders zyada configurable hain.</p>
+</section>
+
+<section class="card topic" id="compose-performance" data-search="compose vs swiftui: recomposition &amp; performance compose swiftui recomposition recompose body re-evaluation stable keys key identifiable skippable performance derivedstateof equatable lazy list diffing snapshot compose recomposition sirf un composables ko dobara chalata hai jo badli hui state padhte hain; swiftui `body` ko dobara evaluate karta hai aur phir diff karke ui update karta hai. dono mein kaam ek hi hai: state ko chhote child views mein padho aur lists mein stable `key` / `identifiable` id do, warna scroll/delete pe galat item ki state dikh sakti hai.">
+  <h2><a class="anchor" href="#compose-performance">28. Compose vs SwiftUI: Recomposition &amp; performance</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">// 1. stable key: item move/delete pe sahi state
+LazyColumn {
+    items(todos, key = { it.id }) { todo -&gt;
+        TodoRow(todo)
+    }
+}
+
+// 2. state sirf wahan padho jahan chahiye
+@Composable
+fun Screen(vm: CounterViewModel = viewModel()) {
+    val count by vm.count.collectAsStateWithLifecycle()
+    Header()                 // count nahi padhta -&gt; recompose nahi
+    Text(&quot;Count: $count&quot;)    // sirf ye recompose hoga
+}
+
+// 3. har frame badalne wali value ke liye derivedStateOf
+val showButton by remember {
+    derivedStateOf { listState.firstVisibleItemIndex &gt; 0 }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">// 1. stable identity: Identifiable ka id
+List(todos) { todo in
+    TodoRow(todo: todo)
+}
+
+// 2. body chhote views mein todo, taaki kam hissa update ho
+struct Screen: View {
+    @State private var model = CounterModel()   // iOS 17+ @Observable
+
+    var body: some View {
+        VStack {
+            Header()                 // model nahi padhta
+            CountLabel(model: model) // sirf ye model.count padhta hai
+        }
+    }
+}
+
+struct CountLabel: View {
+    let model: CounterModel
+    var body: some View {
+        Text(&quot;Count: \(model.count)&quot;)
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Compose recomposition sirf un composables ko dobara chalata hai jo badli hui state padhte hain; SwiftUI <code>body</code> ko dobara evaluate karta hai aur phir diff karke UI update karta hai. Dono mein kaam ek hi hai: state ko chhote child views mein padho aur lists mein stable <code>key</code> / <code>Identifiable</code> id do, warna scroll/delete pe galat item ki state dikh sakti hai.</p>
+</section>
+
+<section class="card topic" id="compose-todo" data-search="compose vs swiftui: mini project (todo list add/delete) compose swiftui todo list mini project example add delete mutablestatelist outlinedtextfield iconbutton swipe ondelete identifiable uuid lazycolumn poora screen ek hi pattern hai: input state (`text`) + list state (`todos`). compose mein `mutablestatelistof` list ke add/remove pe recompose karwata hai aur `key = { it.id }` deta hai; swiftui mein `@state` array + `identifiable` `todo`, aur `.ondelete` se swipe-to-delete free milta hai. delete button ke liye swiftui mein `.buttonstyle(.borderless)` lagaya taaki row ka poora tap na le.">
+  <h2><a class="anchor" href="#compose-todo">29. Compose vs SwiftUI: Mini project (todo list add/delete)</a></h2>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Kotlin</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">data class Todo(val id: Int, val title: String)
+
+@Composable
+fun TodoScreen() {
+    var text by rememberSaveable { mutableStateOf(&quot;&quot;) }
+    var nextId by remember { mutableIntStateOf(1) }
+    val todos = remember { mutableStateListOf&lt;Todo&gt;() }
+
+    Column(Modifier.fillMaxSize().padding(16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = it },
+                label = { Text(&quot;New todo&quot;) },
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(8.dp))
+            Button(onClick = {
+                val t = text.trim()
+                if (t.isNotEmpty()) {
+                    todos.add(Todo(nextId, t))
+                    nextId++
+                    text = &quot;&quot;
+                }
+            }) {
+                Text(&quot;Add&quot;)
+            }
+        }
+
+        LazyColumn {
+            items(todos, key = { it.id }) { todo -&gt;
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(todo.title, modifier = Modifier.weight(1f))
+                    IconButton(onClick = { todos.remove(todo) }) {
+                        Icon(Icons.Filled.Delete, contentDescription = &quot;Delete&quot;)
+                    }
+                }
+            }
+        }
+    }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">Swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">struct Todo: Identifiable {
+    let id = UUID()
+    var title: String
+}
+
+struct TodoScreen: View {
+    @State private var text = &quot;&quot;
+    @State private var todos: [Todo] = []
+
+    var body: some View {
+        VStack {
+            HStack {
+                TextField(&quot;New todo&quot;, text: $text)
+                    .textFieldStyle(.roundedBorder)
+                Button(&quot;Add&quot;) {
+                    let t = text.trimmingCharacters(in: .whitespaces)
+                    guard !t.isEmpty else { return }
+                    todos.append(Todo(title: t))
+                    text = &quot;&quot;
+                }
+            }
+
+            List {
+                ForEach(todos) { todo in
+                    HStack {
+                        Text(todo.title)
+                        Spacer()
+                        Button {
+                            todos.removeAll { $0.id == todo.id }
+                        } label: {
+                            Image(systemName: &quot;trash&quot;)
+                        }
+                        .buttonStyle(.borderless)
+                    }
+                }
+                .onDelete { offsets in          // swipe-to-delete
+                    todos.remove(atOffsets: offsets)
+                }
+            }
+        }
+        .padding()
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Poora screen ek hi pattern hai: input state (<code>text</code>) + list state (<code>todos</code>). Compose mein <code>mutableStateListOf</code> list ke add/remove pe recompose karwata hai aur <code>key = { it.id }</code> deta hai; SwiftUI mein <code>@State</code> array + <code>Identifiable</code> <code>Todo</code>, aur <code>.onDelete</code> se swipe-to-delete free milta hai. Delete button ke liye SwiftUI mein <code>.buttonStyle(.borderless)</code> lagaya taaki row ka poora tap na le.</p>
+</section>
+
     <section class="card" id="gotchas" data-search="top 10 gotchas struct copy hota hai: `var b = a` ke baad `b` badalne se `a` nahi badalta. kotlin ki `data class` reference type hai. `let` wala struct poori tarah immutable hai, uski `var` property bhi nahi badal sakti. kotlin mein `val` sirf reference fix karta hai. argument labels: swift mein `greet(name: &quot;sam&quot;)` likhna padta hai, jab tak `_` se label na hataya ho. `switch` exhaustive hona chahiye aur fallthrough nahi hota. `else` ki jagah `default` aata hai. optionals: `!` force unwrap kotlin ke `!!` jaisa crash karta hai. `if let` / `guard let` / `??` use karo. arc retain cycles: closures mein `[weak self]`, aur do classes ke beech ek taraf `weak` reference. `++` aur `--` nahi hain, `+= 1` aur `-= 1` likho. default visibility `internal` hai, `public` nahi. bahar se subclass karne ke liye `open` chahiye. struct ke method jo khud ko badle, uspe `mutating` likhna padta hai. kotlin ka `.let { }` scope function hai, swift ka `let` constant hai. naam same, kaam alag.">
       <h2><a class="anchor" href="#gotchas">Top 10 gotchas for Kotlin devs</a></h2>
       <div class="callout"><strong>Sabse pehle ye 3 yaad rakho:</strong> Structs copy hote hain, argument labels call site pe likhne padte hain, aur ARC cycles ke liye <code>[weak self]</code>.</div>
@@ -924,13 +1781,13 @@ NavigationStack {
 <script>
 (function () {
   "use strict";
+  var SUMMARY_TEXT = "29 topics (14 Compose vs SwiftUI) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.";
   var input = document.getElementById("search");
   var clearBtn = document.getElementById("clear");
   var status = document.getElementById("status");
   var topics = Array.prototype.slice.call(document.querySelectorAll("[data-search]"));
   var onlyWhenEmpty = Array.prototype.slice.call(document.querySelectorAll("[data-only-empty]"));
   var emptyMsg = document.getElementById("no-results");
-  var TOTAL_TOPICS = 15;
 
   function applyFilter() {
     var q = input.value.trim().toLowerCase();
@@ -943,7 +1800,7 @@ NavigationStack {
     onlyWhenEmpty.forEach(function (el) { el.classList.toggle("hidden", q !== ""); });
     clearBtn.style.display = q === "" ? "none" : "block";
     if (q === "") {
-      status.textContent = "15 topics + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.";
+      status.textContent = SUMMARY_TEXT;
       emptyMsg.style.display = "none";
     } else {
       var n = topicHits + gotchaHits;
