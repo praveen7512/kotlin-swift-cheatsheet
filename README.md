@@ -6,7 +6,7 @@ Live: https://praveen7512.github.io/kotlin-swift-cheatsheet/
 ## What's inside
 
 - **Quick symbol map**: Kotlin symbols mapped to their Swift equivalents (`val` → `let`, `?:` → `??`, and so on)
-- **29 topics** (15 language topics + 14 Compose vs SwiftUI deep-dive sections): variables, types and collections, optionals, control flow, functions, closures, structs vs classes,
+- **34 topics** (15 language topics + 14 Compose vs SwiftUI deep-dive sections + 5 Android → iOS app architecture sections): variables, types and collections, optionals, control flow, functions, closures, structs vs classes,
   protocols, enums, generics, error handling, coroutines vs async/await, visibility, ARC, Compose vs SwiftUI
 - **Top 10 gotchas for Kotlin devs**
 - Search (press `/` to focus), a sticky table of contents, back-to-top, copy buttons, and syntax highlighting

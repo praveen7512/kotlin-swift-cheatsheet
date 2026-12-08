@@ -15,7 +15,8 @@ _out = subprocess.run(["node", "--experimental-strip-types", "-e",
 d = json.loads(_out)
 N_TOPICS = len(d["SECTIONS"])
 N_COMPOSE = len([x for x in d["SECTIONS"] if x["id"].startswith("compose-")])
-SUMMARY = f"{N_TOPICS} topics ({N_COMPOSE} Compose vs SwiftUI) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho."
+N_ARCH = len([x for x in d["SECTIONS"] if x["id"].startswith("arch-")])
+SUMMARY = f"{N_TOPICS} topics ({N_COMPOSE} Compose vs SwiftUI, {N_ARCH} Android → iOS architecture) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho."
 SECTIONS, GOTCHAS, QUICK_MAP = d["SECTIONS"], d["GOTCHAS"], d["QUICK_MAP"]
 
 fixes = []
@@ -56,31 +57,61 @@ def code_pane(lang, label, code):
 </div>'''
 
 toc_items = [("quick-map", "Quick symbol map", False)]
+def group_of(sid):
+    if sid.startswith("compose-"):
+        return "compose"
+    if sid.startswith("arch-"):
+        return "arch"
+    return None
+GROUP_LABELS = {"compose": "Compose vs SwiftUI (deep dive)", "arch": "Android → iOS app architecture"}
 for s in SECTIONS:
-    toc_items.append((s["id"], f'{s["n"]}. {s["title"]}', s["id"].startswith("compose-")))
-toc_items.append(("gotchas", "Top 10 gotchas for Kotlin devs", False))
+    toc_items.append((s["id"], f'{s["n"]}. {s["title"]}', group_of(s["id"])))
+toc_items.append(("gotchas", "Top 10 gotchas for Kotlin devs", None))
 _toc_lines = []
-_group_done = False
-for i, l, is_compose in toc_items:
-    if is_compose and not _group_done:
-        _toc_lines.append('      <li class="toc-group">Compose vs SwiftUI (deep dive)</li>')
-        _group_done = True
+_groups_done = set()
+for i, l, grp in toc_items:
+    if grp and grp not in _groups_done:
+        _toc_lines.append(f'      <li class="toc-group">{esc(GROUP_LABELS[grp])}</li>')
+        _groups_done.add(grp)
     _toc_lines.append(f'      <li><a href="#{i}" data-toc="{i}">{esc(l)}</a></li>')
 toc_html = "\n".join(_toc_lines)
 
 sections_html = []
 for s in SECTIONS:
-    search_text = (s["title"] + " " + s["keys"] + " " + s["note"]).lower()
+    table_text = " ".join(
+        t["caption"] + " " + " ".join(t["columns"]) + " " + " ".join(" ".join(r) for r in t["rows"])
+        for t in s.get("tables", [])
+    )
+    search_text = (s["title"] + " " + s["keys"] + " " + s["note"] + " " + table_text).lower()
     if s["id"] == "compose-basics":
         sections_html.append('''<div class="group-banner" id="compose-vs-swiftui" data-only-empty>
   <h2>Jetpack Compose vs SwiftUI: deep dive</h2>
   <p>Compose (BOM 2024+, Material3) aur SwiftUI (iOS 17+) ka poora side-by-side comparison: basics, layouts, modifiers, components, state, ViewModel, lists, navigation, side effects, theming, animations, image loading, performance, aur ek mini todo app.</p>
 </div>''')
+    if s["id"] == "arch-app-lifecycle":
+        sections_html.append('''<div class="group-banner group-banner-arch" id="android-ios-architecture" data-only-empty>
+  <h2>Android → iOS app architecture</h2>
+  <p>Android (Kotlin) developer ke liye iOS app architecture ka map: app lifecycle aur screen lifecycle, Activity / Fragment / Intent / deep links, screens ke beech data passing, aur <code>@Environment</code> vs CompositionLocal vs Hilt. Mapping tables + side-by-side code + Hinglish notes.</p>
+</div>''')
+    tables_html = ""
+    for t in s.get("tables", []):
+        head = "".join(f"<th>{inline(c)}</th>" for c in t["columns"])
+        body = "\n".join("          <tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
+        tables_html += f'''  <div class="map-table">
+    <h3>{inline(t["caption"])}</h3>
+    <div class="table-scroll"><table>
+        <thead><tr>{head}</tr></thead>
+        <tbody>
+{body}
+        </tbody>
+    </table></div>
+  </div>
+'''
     sections_html.append(f'''<section class="card topic" id="{s["id"]}" data-search="{esc(search_text)}">
   <h2><a class="anchor" href="#{s["id"]}">{esc(s["n"])}. {esc(s["title"])}</a></h2>
-  <div class="compare">
-{code_pane("kotlin", "Kotlin", s["kotlin"])}
-{code_pane("swift", "Swift", s["swift"])}
+{tables_html}  <div class="compare">
+{code_pane("kotlin", s.get("leftLabel", "Kotlin"), s["kotlin"])}
+{code_pane("swift", s.get("rightLabel", "Swift"), s["swift"])}
   </div>
   <p class="note"><span class="note-label">Note</span> {inline(s["note"])}</p>
 </section>''')
@@ -177,6 +208,13 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
 .group-banner{margin:34px 0 22px;padding:20px 22px;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,rgba(180,140,255,.12),rgba(255,159,90,.12))}
 .group-banner h2{margin:0 0 6px;font-size:1.5rem}
 .group-banner p{margin:0;color:var(--muted)}
+
+.map-table{margin:0 0 18px}
+.map-table h3{margin:0 0 8px;font-size:1rem;color:var(--muted);font-weight:600}
+.table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.map-table table{min-width:520px}
+.map-table thead th{background:var(--card2)}
+.group-banner-arch{background:linear-gradient(135deg,rgba(122,162,255,.14),rgba(120,220,170,.12))}
 
 @media (max-width:980px){
   .layout{grid-template-columns:1fr;gap:16px}
@@ -319,7 +357,7 @@ page = f'''<!DOCTYPE html>
     <div class="hero">
       <h1>Kotlin → Swift Cheatsheet</h1>
       <p>Kotlin aati hai, toh Swift ko usi se map karke seekho. Har section mein Kotlin aur Swift ka code saath-saath hai, aur neeche ek Hinglish gotcha note.</p>
-      <div class="legend"><span class="pill">{N_TOPICS} topics</span><span class="pill">{N_COMPOSE} Compose vs SwiftUI</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
+      <div class="legend"><span class="pill">{N_TOPICS} topics</span><span class="pill">{N_COMPOSE} Compose vs SwiftUI</span><span class="pill">{N_ARCH} Android → iOS architecture</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
       <p id="status" aria-live="polite">{SUMMARY}</p>
     </div>
 

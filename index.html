@@ -95,6 +95,13 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
 .group-banner h2{margin:0 0 6px;font-size:1.5rem}
 .group-banner p{margin:0;color:var(--muted)}
 
+.map-table{margin:0 0 18px}
+.map-table h3{margin:0 0 8px;font-size:1rem;color:var(--muted);font-weight:600}
+.table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.map-table table{min-width:520px}
+.map-table thead th{background:var(--card2)}
+.group-banner-arch{background:linear-gradient(135deg,rgba(122,162,255,.14),rgba(120,220,170,.12))}
+
 @media (max-width:980px){
   .layout{grid-template-columns:1fr;gap:16px}
   .sidebar{display:none}
@@ -159,6 +166,12 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
       <li><a href="#compose-images" data-toc="compose-images">27. Compose vs SwiftUI: Loading images from URL</a></li>
       <li><a href="#compose-performance" data-toc="compose-performance">28. Compose vs SwiftUI: Recomposition &amp; performance</a></li>
       <li><a href="#compose-todo" data-toc="compose-todo">29. Compose vs SwiftUI: Mini project (todo list add/delete)</a></li>
+      <li class="toc-group">Android → iOS app architecture</li>
+      <li><a href="#arch-app-lifecycle" data-toc="arch-app-lifecycle">30. Android → iOS: App lifecycle</a></li>
+      <li><a href="#arch-screen-lifecycle" data-toc="arch-screen-lifecycle">31. Android → iOS: Screen lifecycle</a></li>
+      <li><a href="#arch-intents" data-toc="arch-intents">32. Android → iOS: Activity / Fragment / Intent / deep links</a></li>
+      <li><a href="#arch-data-passing" data-toc="arch-data-passing">33. Android → iOS: Data passing between screens</a></li>
+      <li><a href="#arch-environment" data-toc="arch-environment">34. Android → iOS: @Environment vs CompositionLocal vs Hilt</a></li>
       <li><a href="#gotchas" data-toc="gotchas">Top 10 gotchas for Kotlin devs</a></li>
     </ul>
   </aside>
@@ -167,8 +180,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
     <div class="hero">
       <h1>Kotlin → Swift Cheatsheet</h1>
       <p>Kotlin aati hai, toh Swift ko usi se map karke seekho. Har section mein Kotlin aur Swift ka code saath-saath hai, aur neeche ek Hinglish gotcha note.</p>
-      <div class="legend"><span class="pill">29 topics</span><span class="pill">14 Compose vs SwiftUI</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
-      <p id="status" aria-live="polite">29 topics (14 Compose vs SwiftUI) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.</p>
+      <div class="legend"><span class="pill">34 topics</span><span class="pill">14 Compose vs SwiftUI</span><span class="pill">5 Android → iOS architecture</span><span class="pill">Quick symbol map</span><span class="pill">Top 10 gotchas</span><span class="pill">Side-by-side code</span></div>
+      <p id="status" aria-live="polite">34 topics (14 Compose vs SwiftUI, 5 Android → iOS architecture) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.</p>
     </div>
 
     <details class="toc-mobile" data-only-empty>
@@ -205,6 +218,12 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
       <li><a href="#compose-images" data-toc="compose-images">27. Compose vs SwiftUI: Loading images from URL</a></li>
       <li><a href="#compose-performance" data-toc="compose-performance">28. Compose vs SwiftUI: Recomposition &amp; performance</a></li>
       <li><a href="#compose-todo" data-toc="compose-todo">29. Compose vs SwiftUI: Mini project (todo list add/delete)</a></li>
+      <li class="toc-group">Android → iOS app architecture</li>
+      <li><a href="#arch-app-lifecycle" data-toc="arch-app-lifecycle">30. Android → iOS: App lifecycle</a></li>
+      <li><a href="#arch-screen-lifecycle" data-toc="arch-screen-lifecycle">31. Android → iOS: Screen lifecycle</a></li>
+      <li><a href="#arch-intents" data-toc="arch-intents">32. Android → iOS: Activity / Fragment / Intent / deep links</a></li>
+      <li><a href="#arch-data-passing" data-toc="arch-data-passing">33. Android → iOS: Data passing between screens</a></li>
+      <li><a href="#arch-environment" data-toc="arch-environment">34. Android → iOS: @Environment vs CompositionLocal vs Hilt</a></li>
       <li><a href="#gotchas" data-toc="gotchas">Top 10 gotchas for Kotlin devs</a></li>
       </ul>
     </details>
@@ -239,11 +258,20 @@ footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
         <tr><td><code>NavHost</code> / <code>NavController</code></td><td><code>NavigationStack</code> + <code>path</code></td></tr>
         <tr><td><code>LaunchedEffect(key)</code></td><td><code>.task(id:)</code></td></tr>
         <tr><td>Coil <code>AsyncImage</code></td><td><code>AsyncImage</code></td></tr>
+        <tr><td><code>Application</code> + launcher <code>Activity</code></td><td><code>@main App</code> + <code>WindowGroup</code></td></tr>
+        <tr><td><code>ProcessLifecycleOwner</code></td><td><code>@Environment(\.scenePhase)</code></td></tr>
+        <tr><td>explicit <code>Intent</code></td><td><code>NavigationStack</code> / <code>NavigationLink</code> / <code>.sheet</code></td></tr>
+        <tr><td>App Links (<code>assetlinks.json</code>)</td><td>Universal Links (Associated Domains)</td></tr>
+        <tr><td><code>savedInstanceState</code></td><td><code>@SceneStorage</code></td></tr>
+        <tr><td><code>SharedPreferences</code> / <code>DataStore</code></td><td><code>@AppStorage</code> / <code>UserDefaults</code></td></tr>
+        <tr><td><code>Room</code></td><td><code>SwiftData</code> (iOS 17+) / <code>Core Data</code></td></tr>
+        <tr><td><code>EncryptedSharedPreferences</code></td><td>Keychain</td></tr>
+        <tr><td>CompositionLocal / Hilt</td><td><code>@Environment</code></td></tr>
         </tbody>
       </table>
     </section>
 
-<section class="card topic" id="variables" data-search="variables &amp; constants val var let const constant string template interpolation type inference swift mein `let` = kotlin ka `val`, aur `var` dono mein same hai. string ke andar value daalne ke liye kotlin `$x` / `${x}` use karta hai, swift `\(x)` use karta hai. swift mein `++`/`--` nahi hote.">
+<section class="card topic" id="variables" data-search="variables &amp; constants val var let const constant string template interpolation type inference swift mein `let` = kotlin ka `val`, aur `var` dono mein same hai. string ke andar value daalne ke liye kotlin `$x` / `${x}` use karta hai, swift `\(x)` use karta hai. swift mein `++`/`--` nahi hote. ">
   <h2><a class="anchor" href="#variables">1. Variables &amp; constants</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -274,7 +302,7 @@ let len = &quot;Length: \(name.count)&quot;</code></pre>
   <p class="note"><span class="note-label">Note</span> Swift mein <code>let</code> = Kotlin ka <code>val</code>, aur <code>var</code> dono mein same hai. String ke andar value daalne ke liye Kotlin <code>$x</code> / <code>${x}</code> use karta hai, Swift <code>\(x)</code> use karta hai. Swift mein <code>++</code>/<code>--</code> nahi hote.</p>
 </section>
 
-<section class="card topic" id="types-collections" data-search="basic types, collections &amp; ranges int double bool char string list mutablelist array map dictionary set range until downto step stride reversed swift ke array, dictionary aur set value types hain aur `let`/`var` se hi decide hota hai ki mutable hain ya nahi. isliye `list` vs `mutablelist` jaisa alag type nahi hai. swift mein dictionary ka subscript optional return karta hai (`ages[&quot;x&quot;]` is `int?`), bilkul kotlin ki tarah.">
+<section class="card topic" id="types-collections" data-search="basic types, collections &amp; ranges int double bool char string list mutablelist array map dictionary set range until downto step stride reversed swift ke array, dictionary aur set value types hain aur `let`/`var` se hi decide hota hai ki mutable hain ya nahi. isliye `list` vs `mutablelist` jaisa alag type nahi hai. swift mein dictionary ka subscript optional return karta hai (`ages[&quot;x&quot;]` is `int?`), bilkul kotlin ki tarah. ">
   <h2><a class="anchor" href="#types-collections">2. Basic types, collections &amp; ranges</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -327,7 +355,7 @@ for x in stride(from: 0, through: 10, by: 2) { }</code></pre>
   <p class="note"><span class="note-label">Note</span> Swift ke Array, Dictionary aur Set value types hain aur <code>let</code>/<code>var</code> se hi decide hota hai ki mutable hain ya nahi. Isliye <code>List</code> vs <code>MutableList</code> jaisa alag type nahi hai. Swift mein Dictionary ka subscript optional return karta hai (<code>ages[&quot;x&quot;]</code> is <code>Int?</code>), bilkul Kotlin ki tarah.</p>
 </section>
 
-<section class="card topic" id="optionals" data-search="null safety vs optionals null nil optional safe call elvis coalesce force unwrap if let guard let smart cast shorthand kotlin ka `null` = swift ka `nil`, `?:` = `??`, `!!` = `!`. swift mein smart cast nahi hota, isliye `if let` / `guard let` se unwrap karte ho. `if let nick` wala shorthand swift 5.7+ mein aaya hai; purana syntax `if let nick = nick` hai.">
+<section class="card topic" id="optionals" data-search="null safety vs optionals null nil optional safe call elvis coalesce force unwrap if let guard let smart cast shorthand kotlin ka `null` = swift ka `nil`, `?:` = `??`, `!!` = `!`. swift mein smart cast nahi hota, isliye `if let` / `guard let` se unwrap karte ho. `if let nick` wala shorthand swift 5.7+ mein aaya hai; purana syntax `if let nick = nick` hai. ">
   <h2><a class="anchor" href="#optionals">3. Null safety vs optionals</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -366,7 +394,7 @@ func f() {
   <p class="note"><span class="note-label">Note</span> Kotlin ka <code>null</code> = Swift ka <code>nil</code>, <code>?:</code> = <code>??</code>, <code>!!</code> = <code>!</code>. Swift mein smart cast nahi hota, isliye <code>if let</code> / <code>guard let</code> se unwrap karte ho. <code>if let nick</code> wala shorthand Swift 5.7+ mein aaya hai; purana syntax <code>if let nick = nick</code> hai.</p>
 </section>
 
-<section class="card topic" id="control-flow" data-search="control flow if expression ternary when switch pattern matching fallthrough for while loop guard where case let swift ka `switch` by default aage nahi girta (koi fallthrough nahi) aur exhaustive hona zaroori hai. `if`/`switch` ko expression ki tarah use karna swift 5.9+ mein aaya hai. `withindex()` = `enumerated()`.">
+<section class="card topic" id="control-flow" data-search="control flow if expression ternary when switch pattern matching fallthrough for while loop guard where case let swift ka `switch` by default aage nahi girta (koi fallthrough nahi) aur exhaustive hona zaroori hai. `if`/`switch` ko expression ki tarah use karna swift 5.9+ mein aaya hai. `withindex()` = `enumerated()`. ">
   <h2><a class="anchor" href="#control-flow">4. Control flow</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -415,7 +443,7 @@ while n &gt; 0 { n -= 1 }</code></pre>
   <p class="note"><span class="note-label">Note</span> Swift ka <code>switch</code> by default aage nahi girta (koi fallthrough nahi) aur exhaustive hona zaroori hai. <code>if</code>/<code>switch</code> ko expression ki tarah use karna Swift 5.9+ mein aaya hai. <code>withIndex()</code> = <code>enumerated()</code>.</p>
 </section>
 
-<section class="card topic" id="functions" data-search="functions fun func default named args argument labels underscore varargs inout single expression return swift mein parameter ka naam call site pe default se label ban jaata hai, isliye `greet(&quot;sam&quot;)` compile nahi hoga, `greet(name: &quot;sam&quot;)` likhna padega. label hataane ke liye `_` lagao. kotlin ka named argument `name = x` hai, swift ka `name: x`.">
+<section class="card topic" id="functions" data-search="functions fun func default named args argument labels underscore varargs inout single expression return swift mein parameter ka naam call site pe default se label ban jaata hai, isliye `greet(&quot;sam&quot;)` compile nahi hoga, `greet(name: &quot;sam&quot;)` likhna padega. label hataane ke liye `_` lagao. kotlin ka named argument `name = x` hai, swift ka `name: x`. ">
   <h2><a class="anchor" href="#functions">5. Functions</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -462,7 +490,7 @@ inc(&amp;n)                   // n == 2</code></pre>
   <p class="note"><span class="note-label">Note</span> Swift mein parameter ka naam call site pe default se label ban jaata hai, isliye <code>greet(&quot;Sam&quot;)</code> compile nahi hoga, <code>greet(name: &quot;Sam&quot;)</code> likhna padega. Label hataane ke liye <code>_</code> lagao. Kotlin ka named argument <code>name = x</code> hai, Swift ka <code>name: x</code>.</p>
 </section>
 
-<section class="card topic" id="closures" data-search="lambdas vs closures lambda closure it $0 trailing escaping weak self capture list map filter reduce fold kotlin ka `it` = swift ka `$0`. swift mein jo closure baad mein chalega uspe `@escaping` likhna padta hai (default non-escaping hai). class ke andar closure mein `self` strong capture hota hai, isliye `[weak self]` use karo.">
+<section class="card topic" id="closures" data-search="lambdas vs closures lambda closure it $0 trailing escaping weak self capture list map filter reduce fold kotlin ka `it` = swift ka `$0`. swift mein jo closure baad mein chalega uspe `@escaping` likhna padta hai (default non-escaping hai). class ke andar closure mein `self` strong capture hota hai, isliye `[weak self]` use karo. ">
   <h2><a class="anchor" href="#closures">6. Lambdas vs closures</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -505,7 +533,7 @@ load { [weak self] result in
   <p class="note"><span class="note-label">Note</span> Kotlin ka <code>it</code> = Swift ka <code>$0</code>. Swift mein jo closure baad mein chalega uspe <code>@escaping</code> likhna padta hai (default non-escaping hai). Class ke andar closure mein <code>self</code> strong capture hota hai, isliye <code>[weak self]</code> use karo.</p>
 </section>
 
-<section class="card topic" id="classes-structs" data-search="classes vs structs data class struct value semantics reference semantics copy init constructor mutating let immutable equals sabse bada mental shift: swift ka `struct` value type hai, assign karne pe copy banta hai, jabki kotlin ki `data class` bhi reference type hai. struct ke andar khud ko badalne wale method pe `mutating` zaroori hai, aur `let` wala struct kabhi mutate nahi hota.">
+<section class="card topic" id="classes-structs" data-search="classes vs structs data class struct value semantics reference semantics copy init constructor mutating let immutable equals sabse bada mental shift: swift ka `struct` value type hai, assign karne pe copy banta hai, jabki kotlin ki `data class` bhi reference type hai. struct ke andar khud ko badalne wale method pe `mutating` zaroori hai, aur `let` wala struct kabhi mutate nahi hota. ">
   <h2><a class="anchor" href="#classes-structs">7. Classes vs structs</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -553,7 +581,7 @@ class Ref {
   <p class="note"><span class="note-label">Note</span> Sabse bada mental shift: Swift ka <code>struct</code> value type hai, assign karne pe copy banta hai, jabki Kotlin ki <code>data class</code> bhi reference type hai. Struct ke andar khud ko badalne wale method pe <code>mutating</code> zaroori hai, aur <code>let</code> wala struct kabhi mutate nahi hota.</p>
 </section>
 
-<section class="card topic" id="protocols" data-search="interfaces vs protocols, extensions interface protocol default implementation extension function extension computed property kotlin ka `interface` = swift ka `protocol`, aur structs, enums, classes teeno protocol adopt kar sakte hain. default implementation protocol ke `extension` mein likhte hain. swift extensions mein stored properties add nahi kar sakte, sirf computed properties aur methods.">
+<section class="card topic" id="protocols" data-search="interfaces vs protocols, extensions interface protocol default implementation extension function extension computed property kotlin ka `interface` = swift ka `protocol`, aur structs, enums, classes teeno protocol adopt kar sakte hain. default implementation protocol ke `extension` mein likhte hain. swift extensions mein stored properties add nahi kar sakte, sirf computed properties aur methods. ">
   <h2><a class="anchor" href="#protocols">8. Interfaces vs protocols, extensions</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -603,7 +631,7 @@ extension String {
   <p class="note"><span class="note-label">Note</span> Kotlin ka <code>interface</code> = Swift ka <code>protocol</code>, aur structs, enums, classes teeno protocol adopt kar sakte hain. Default implementation protocol ke <code>extension</code> mein likhte hain. Swift extensions mein stored properties add nahi kar sakte, sirf computed properties aur methods.</p>
 </section>
 
-<section class="card topic" id="enums" data-search="enums &amp; sealed types enum class sealed class sealed interface associated values raw value when switch exhaustive swift ka `enum` hi kotlin ke `sealed class` ka kaam karta hai, kyunki uske cases ke saath associated values aa sakti hain. raw value (`: int`) ke saath simple enum bhi ban jaata hai. dono languages mein `when`/`switch` exhaustive hona chahiye.">
+<section class="card topic" id="enums" data-search="enums &amp; sealed types enum class sealed class sealed interface associated values raw value when switch exhaustive swift ka `enum` hi kotlin ke `sealed class` ka kaam karta hai, kyunki uske cases ke saath associated values aa sakti hain. raw value (`: int`) ke saath simple enum bhi ban jaata hai. dono languages mein `when`/`switch` exhaustive hona chahiye. ">
   <h2><a class="anchor" href="#enums">9. Enums &amp; sealed types</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -646,7 +674,7 @@ enum Planet: Int { case mercury = 1, venus }</code></pre>
   <p class="note"><span class="note-label">Note</span> Swift ka <code>enum</code> hi Kotlin ke <code>sealed class</code> ka kaam karta hai, kyunki uske cases ke saath associated values aa sakti hain. Raw value (<code>: Int</code>) ke saath simple enum bhi ban jaata hai. Dono languages mein <code>when</code>/<code>switch</code> exhaustive hona chahiye.</p>
 </section>
 
-<section class="card topic" id="generics" data-search="generics generic in out variance associatedtype some any opaque existential where constraint kotlin ka `out`/`in` jaisa declaration-site variance swift mein nahi hai. swift protocols mein `associatedtype` hota hai. `some shape` ka matlab hai ek fixed hidden type (swiftui ka `body` aisa hi hai), `any shape` ka matlab koi bhi type jo shape ho (kotlin ke interface type jaisa, thoda runtime cost).">
+<section class="card topic" id="generics" data-search="generics generic in out variance associatedtype some any opaque existential where constraint kotlin ka `out`/`in` jaisa declaration-site variance swift mein nahi hai. swift protocols mein `associatedtype` hota hai. `some shape` ka matlab hai ek fixed hidden type (swiftui ka `body` aisa hi hai), `any shape` ka matlab koi bhi type jo shape ho (kotlin ke interface type jaisa, thoda runtime cost). ">
   <h2><a class="anchor" href="#generics">10. Generics</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -687,7 +715,7 @@ func draw(_ s: any Shape) { }             // existential</code></pre>
   <p class="note"><span class="note-label">Note</span> Kotlin ka <code>out</code>/<code>in</code> jaisa declaration-site variance Swift mein nahi hai. Swift protocols mein <code>associatedtype</code> hota hai. <code>some Shape</code> ka matlab hai ek fixed hidden type (SwiftUI ka <code>body</code> aisa hi hai), <code>any Shape</code> ka matlab koi bhi type jo Shape ho (Kotlin ke interface type jaisa, thoda runtime cost).</p>
 </section>
 
-<section class="card topic" id="errors" data-search="error handling try catch finally exception throws try? try! do catch result runcatching error enum kotlin mein koi bhi function exception throw kar sakta hai. swift mein throwing function pe `throws` likhna padta hai aur call pe `try` lagana padta hai, warna compile error aata hai. `try?` error ko `nil` bana deta hai, `try!` crash karta hai.">
+<section class="card topic" id="errors" data-search="error handling try catch finally exception throws try? try! do catch result runcatching error enum kotlin mein koi bhi function exception throw kar sakta hai. swift mein throwing function pe `throws` likhna padta hai aur call pe `try` lagana padta hai, warna compile error aata hai. `try?` error ko `nil` bana deta hai, `try!` crash karta hai. ">
   <h2><a class="anchor" href="#errors">11. Error handling</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -735,7 +763,7 @@ let r: Result&lt;Int, Error&gt; = Result { try parse(&quot;x&quot;) }</code></pr
   <p class="note"><span class="note-label">Note</span> Kotlin mein koi bhi function exception throw kar sakta hai. Swift mein throwing function pe <code>throws</code> likhna padta hai aur call pe <code>try</code> lagana padta hai, warna compile error aata hai. <code>try?</code> error ko <code>nil</code> bana deta hai, <code>try!</code> crash karta hai.</p>
 </section>
 
-<section class="card topic" id="concurrency" data-search="coroutines vs swift concurrency coroutine suspend async await launch task flow asyncsequence asyncstream dispatchers main mainactor structured concurrency actor taskgroup kotlin ka `suspend` = swift ka `async`, aur swift mein har async call pe `await` likhna padta hai. `launch` = `task { }`, `flow` = `asyncsequence` (banane ke liye `asyncstream`), `dispatchers.main` = `@mainactor`. swift ka `actor` shared mutable state ko data race se bachata hai; uske members ko bahar se `await` ke saath access karte hain.">
+<section class="card topic" id="concurrency" data-search="coroutines vs swift concurrency coroutine suspend async await launch task flow asyncsequence asyncstream dispatchers main mainactor structured concurrency actor taskgroup kotlin ka `suspend` = swift ka `async`, aur swift mein har async call pe `await` likhna padta hai. `launch` = `task { }`, `flow` = `asyncsequence` (banane ke liye `asyncstream`), `dispatchers.main` = `@mainactor`. swift ka `actor` shared mutable state ko data race se bachata hai; uske members ko bahar se `await` ke saath access karte hain. ">
   <h2><a class="anchor" href="#concurrency">12. Coroutines vs Swift concurrency</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -801,7 +829,7 @@ await withTaskGroup(of: Void.self) { g in
   <p class="note"><span class="note-label">Note</span> Kotlin ka <code>suspend</code> = Swift ka <code>async</code>, aur Swift mein har async call pe <code>await</code> likhna padta hai. <code>launch</code> = <code>Task { }</code>, <code>Flow</code> = <code>AsyncSequence</code> (banane ke liye <code>AsyncStream</code>), <code>Dispatchers.Main</code> = <code>@MainActor</code>. Swift ka <code>actor</code> shared mutable state ko data race se bachata hai; uske members ko bahar se <code>await</code> ke saath access karte hain.</p>
 </section>
 
-<section class="card topic" id="visibility" data-search="visibility modifiers private protected internal public open fileprivate visibility access module kotlin ka default `public` hai, swift ka default `internal` hai. swift mein `protected` nahi hai. swift ka `public` class bahar ke module se subclass nahi ho sakti, uske liye `open` chahiye. kotlin ka file-level `private` = swift ka `fileprivate`.">
+<section class="card topic" id="visibility" data-search="visibility modifiers private protected internal public open fileprivate visibility access module kotlin ka default `public` hai, swift ka default `internal` hai. swift mein `protected` nahi hai. swift ka `public` class bahar ke module se subclass nahi ho sakti, uske liye `open` chahiye. kotlin ka file-level `private` = swift ka `fileprivate`. ">
   <h2><a class="anchor" href="#visibility">13. Visibility modifiers</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -834,7 +862,7 @@ private func tiny() { }  // enclosing declaration
   <p class="note"><span class="note-label">Note</span> Kotlin ka default <code>public</code> hai, Swift ka default <code>internal</code> hai. Swift mein <code>protected</code> nahi hai. Swift ka <code>public</code> class bahar ke module se subclass nahi ho sakti, uske liye <code>open</code> chahiye. Kotlin ka file-level <code>private</code> = Swift ka <code>fileprivate</code>.</p>
 </section>
 
-<section class="card topic" id="memory" data-search="memory: gc vs arc gc garbage collector arc reference counting weak unowned retain cycle leak deinit finalize kotlin (jvm) mein gc hai jo cycles bhi saaf kar deta hai. swift mein arc hai: har strong reference count badhata hai, aur do objects ek dusre ko strong rakhein toh leak. isliye ek taraf `weak` lagao aur closures mein `[weak self]` use karo. `unowned` non-optional hota hai, lekin object mar chuka ho toh crash.">
+<section class="card topic" id="memory" data-search="memory: gc vs arc gc garbage collector arc reference counting weak unowned retain cycle leak deinit finalize kotlin (jvm) mein gc hai jo cycles bhi saaf kar deta hai. swift mein arc hai: har strong reference count badhata hai, aur do objects ek dusre ko strong rakhein toh leak. isliye ek taraf `weak` lagao aur closures mein `[weak self]` use karo. `unowned` non-optional hota hai, lekin object mar chuka ho toh crash. ">
   <h2><a class="anchor" href="#memory">14. Memory: GC vs ARC</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -875,7 +903,7 @@ class VM {
   <p class="note"><span class="note-label">Note</span> Kotlin (JVM) mein GC hai jo cycles bhi saaf kar deta hai. Swift mein ARC hai: har strong reference count badhata hai, aur do objects ek dusre ko strong rakhein toh leak. Isliye ek taraf <code>weak</code> lagao aur closures mein <code>[weak self]</code> use karo. <code>unowned</code> non-optional hota hai, lekin object mar chuka ho toh crash.</p>
 </section>
 
-<section class="card topic" id="ui" data-search="android vs ios ui: compose vs swiftui compose swiftui composable view remember mutablestateof state viewmodel stateflow observable observableobject column row box vstack hstack zstack lazycolumn list lazyvstack modifier navhost navigationstack gradle spm activity lifecycle app scene `@composable` function = `view` struct ka `body`. `remember { mutablestateof() }` = `@state`. `viewmodel` + `stateflow` = `@observable` class (ios 17+; purana tareeka `observableobject` + `@published`). `column`/`row`/`box` = `vstack`/`hstack`/`zstack`, compose ka `modifier.padding()` = swiftui ka `.padding()` (dono mein order matter karta hai). gradle dependencies = spm packages (xcode mein file &gt; add package dependencies). `activity` lifecycle ki jagah swiftui mein `app` + `scene` hai, aur `scenephase` (`active`/`inactive`/`background`) se app ki state milti hai.">
+<section class="card topic" id="ui" data-search="android vs ios ui: compose vs swiftui compose swiftui composable view remember mutablestateof state viewmodel stateflow observable observableobject column row box vstack hstack zstack lazycolumn list lazyvstack modifier navhost navigationstack gradle spm activity lifecycle app scene `@composable` function = `view` struct ka `body`. `remember { mutablestateof() }` = `@state`. `viewmodel` + `stateflow` = `@observable` class (ios 17+; purana tareeka `observableobject` + `@published`). `column`/`row`/`box` = `vstack`/`hstack`/`zstack`, compose ka `modifier.padding()` = swiftui ka `.padding()` (dono mein order matter karta hai). gradle dependencies = spm packages (xcode mein file &gt; add package dependencies). `activity` lifecycle ki jagah swiftui mein `app` + `scene` hai, aur `scenephase` (`active`/`inactive`/`background`) se app ki state milti hai. ">
   <h2><a class="anchor" href="#ui">15. Android vs iOS UI: Compose vs SwiftUI</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -942,7 +970,7 @@ NavigationStack {
   <p>Compose (BOM 2024+, Material3) aur SwiftUI (iOS 17+) ka poora side-by-side comparison: basics, layouts, modifiers, components, state, ViewModel, lists, navigation, side effects, theming, animations, image loading, performance, aur ek mini todo app.</p>
 </div>
 
-<section class="card topic" id="compose-basics" data-search="compose vs swiftui: composable vs view, body &amp; previews compose swiftui composable view struct body preview @preview #preview previewprovider xcode 15 parameters modifier default compose mein ui ek `@composable` function hota hai, swiftui mein `view` protocol wala `struct` jiska `body` computed property ui batati hai. preview ke liye compose `@preview`, swiftui `#preview` (xcode 15+; purana `previewprovider`). compose mein `modifier: modifier = modifier` parameter convention hai, swiftui mein bahar se `.padding()` jaisa modifier lagate hain.">
+<section class="card topic" id="compose-basics" data-search="compose vs swiftui: composable vs view, body &amp; previews compose swiftui composable view struct body preview @preview #preview previewprovider xcode 15 parameters modifier default compose mein ui ek `@composable` function hota hai, swiftui mein `view` protocol wala `struct` jiska `body` computed property ui batati hai. preview ke liye compose `@preview`, swiftui `#preview` (xcode 15+; purana `previewprovider`). compose mein `modifier: modifier = modifier` parameter convention hai, swiftui mein bahar se `.padding()` jaisa modifier lagate hain. ">
   <h2><a class="anchor" href="#compose-basics">16. Compose vs SwiftUI: Composable vs View, body &amp; previews</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -987,7 +1015,7 @@ struct Greeting_Previews: PreviewProvider {
   <p class="note"><span class="note-label">Note</span> Compose mein UI ek <code>@Composable</code> function hota hai, SwiftUI mein <code>View</code> protocol wala <code>struct</code> jiska <code>body</code> computed property UI batati hai. Preview ke liye Compose <code>@Preview</code>, SwiftUI <code>#Preview</code> (Xcode 15+; purana <code>PreviewProvider</code>). Compose mein <code>modifier: Modifier = Modifier</code> parameter convention hai, SwiftUI mein bahar se <code>.padding()</code> jaisa modifier lagate hain.</p>
 </section>
 
-<section class="card topic" id="compose-layouts" data-search="compose vs swiftui: layouts (column/row/box) compose swiftui layout column row box vstack hstack zstack spacer alignment arrangement verticalarrangement horizontalalignment spacedby weight frame maxwidth infinity layoutpriority fillmaxsize `column`/`row`/`box` = `vstack`/`hstack`/`zstack`, aur compose ka `verticalarrangement` + `horizontalalignment` = swiftui ka `spacing` + `alignment`. compose `modifier.weight(1f)` bachi hui jagah baant-ta hai, swiftui mein wahi kaam aksar `.frame(maxwidth: .infinity)` karta hai; `.layoutpriority()` tab kaam aata hai jab space kam pade aur decide karna ho kaunsa view pehle jagah le.">
+<section class="card topic" id="compose-layouts" data-search="compose vs swiftui: layouts (column/row/box) compose swiftui layout column row box vstack hstack zstack spacer alignment arrangement verticalarrangement horizontalalignment spacedby weight frame maxwidth infinity layoutpriority fillmaxsize `column`/`row`/`box` = `vstack`/`hstack`/`zstack`, aur compose ka `verticalarrangement` + `horizontalalignment` = swiftui ka `spacing` + `alignment`. compose `modifier.weight(1f)` bachi hui jagah baant-ta hai, swiftui mein wahi kaam aksar `.frame(maxwidth: .infinity)` karta hai; `.layoutpriority()` tab kaam aata hai jab space kam pade aur decide karna ho kaunsa view pehle jagah le. ">
   <h2><a class="anchor" href="#compose-layouts">17. Compose vs SwiftUI: Layouts (Column/Row/Box)</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1039,7 +1067,7 @@ ZStack(alignment: .center) {
   <p class="note"><span class="note-label">Note</span> <code>Column</code>/<code>Row</code>/<code>Box</code> = <code>VStack</code>/<code>HStack</code>/<code>ZStack</code>, aur Compose ka <code>verticalArrangement</code> + <code>horizontalAlignment</code> = SwiftUI ka <code>spacing</code> + <code>alignment</code>. Compose <code>Modifier.weight(1f)</code> bachi hui jagah baant-ta hai, SwiftUI mein wahi kaam aksar <code>.frame(maxWidth: .infinity)</code> karta hai; <code>.layoutPriority()</code> tab kaam aata hai jab space kam pade aur decide karna ho kaunsa view pehle jagah le.</p>
 </section>
 
-<section class="card topic" id="compose-modifiers" data-search="compose vs swiftui: modifiers &amp; order compose swiftui modifier order padding background clip clipshape border size frame clickable ontapgesture button roundedcornershape dono mein modifier ka order matter karta hai, kyunki har modifier pichhle result ko wrap karta hai. compose `modifier.size()` = swiftui `.frame(width:height:)`, compose `clickable { }` = swiftui `.ontapgesture { }` (ya seedha `button`). compose `modifier` ek object hai jo parameter mein jaata hai, swiftui mein modifiers chained methods hain.">
+<section class="card topic" id="compose-modifiers" data-search="compose vs swiftui: modifiers &amp; order compose swiftui modifier order padding background clip clipshape border size frame clickable ontapgesture button roundedcornershape dono mein modifier ka order matter karta hai, kyunki har modifier pichhle result ko wrap karta hai. compose `modifier.size()` = swiftui `.frame(width:height:)`, compose `clickable { }` = swiftui `.ontapgesture { }` (ya seedha `button`). compose `modifier` ek object hai jo parameter mein jaata hai, swiftui mein modifiers chained methods hain. ">
   <h2><a class="anchor" href="#compose-modifiers">18. Compose vs SwiftUI: Modifiers &amp; order</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1082,7 +1110,7 @@ Text(&quot;Hello&quot;)
   <p class="note"><span class="note-label">Note</span> Dono mein modifier ka order matter karta hai, kyunki har modifier pichhle result ko wrap karta hai. Compose <code>Modifier.size()</code> = SwiftUI <code>.frame(width:height:)</code>, Compose <code>clickable { }</code> = SwiftUI <code>.onTapGesture { }</code> (ya seedha <code>Button</code>). Compose <code>Modifier</code> ek object hai jo parameter mein jaata hai, SwiftUI mein modifiers chained methods hain.</p>
 </section>
 
-<section class="card topic" id="compose-components" data-search="compose vs swiftui: basic components compose swiftui text image button textfield outlinedtextfield toggle switch slider icon sf symbols systemname material icons painterresource compose ke components value + `onvaluechange` callback lete hain, swiftui ke components `binding` (`$name`) lete hain. compose mein material `icon` ke liye `icons.filled.*` (alag dependency `material-icons`), swiftui mein sf symbols `image(systemname: &quot;heart.fill&quot;)` built-in hain. compose ka `switch` = swiftui ka `toggle`.">
+<section class="card topic" id="compose-components" data-search="compose vs swiftui: basic components compose swiftui text image button textfield outlinedtextfield toggle switch slider icon sf symbols systemname material icons painterresource compose ke components value + `onvaluechange` callback lete hain, swiftui ke components `binding` (`$name`) lete hain. compose mein material `icon` ke liye `icons.filled.*` (alag dependency `material-icons`), swiftui mein sf symbols `image(systemname: &quot;heart.fill&quot;)` built-in hain. compose ka `switch` = swiftui ka `toggle`. ">
   <h2><a class="anchor" href="#compose-components">19. Compose vs SwiftUI: Basic components</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1138,7 +1166,7 @@ Image(systemName: &quot;heart.fill&quot;)   // SF Symbol</code></pre>
   <p class="note"><span class="note-label">Note</span> Compose ke components value + <code>onValueChange</code> callback lete hain, SwiftUI ke components <code>Binding</code> (<code>$name</code>) lete hain. Compose mein Material <code>Icon</code> ke liye <code>Icons.Filled.*</code> (alag dependency <code>material-icons</code>), SwiftUI mein SF Symbols <code>Image(systemName: &quot;heart.fill&quot;)</code> built-in hain. Compose ka <code>Switch</code> = SwiftUI ka <code>Toggle</code>.</p>
 </section>
 
-<section class="card topic" id="compose-state" data-search="compose vs swiftui: state, hoisting &amp; derived state compose swiftui state remember mutablestateof remembersaveable scene storage hosting hoisting binding @binding derivedstateof computed property by delegate unidirectional compose `remember { mutablestateof() }` = swiftui `@state`, aur `remembersaveable` lagbhag `@scenestorage` jaisa hai (lekin `remembersaveable` process death pe bhi bachta hai, `@scenestorage` scene ki saved state mein). state hoisting dono mein same idea hai: child ko value aur callback do; swiftui mein two-way ke liye `@binding` + `$` hai. compose `derivedstateof` = swiftui computed property.">
+<section class="card topic" id="compose-state" data-search="compose vs swiftui: state, hoisting &amp; derived state compose swiftui state remember mutablestateof remembersaveable scene storage hosting hoisting binding @binding derivedstateof computed property by delegate unidirectional compose `remember { mutablestateof() }` = swiftui `@state`, aur `remembersaveable` lagbhag `@scenestorage` jaisa hai (lekin `remembersaveable` process death pe bhi bachta hai, `@scenestorage` scene ki saved state mein). state hoisting dono mein same idea hai: child ko value aur callback do; swiftui mein two-way ke liye `@binding` + `$` hai. compose `derivedstateof` = swiftui computed property. ">
   <h2><a class="anchor" href="#compose-state">20. Compose vs SwiftUI: State, hoisting &amp; derived state</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1199,7 +1227,7 @@ struct NameField: View {
   <p class="note"><span class="note-label">Note</span> Compose <code>remember { mutableStateOf() }</code> = SwiftUI <code>@State</code>, aur <code>rememberSaveable</code> lagbhag <code>@SceneStorage</code> jaisa hai (lekin <code>rememberSaveable</code> process death pe bhi bachta hai, <code>@SceneStorage</code> scene ki saved state mein). State hoisting dono mein same idea hai: child ko value aur callback do; SwiftUI mein two-way ke liye <code>@Binding</code> + <code>$</code> hai. Compose <code>derivedStateOf</code> = SwiftUI computed property.</p>
 </section>
 
-<section class="card topic" id="compose-viewmodel" data-search="compose vs swiftui: viewmodel, stateflow &amp; observable compose swiftui viewmodel stateflow mutablestateflow collectasstatewithlifecycle observable ios 17 observableobject published stateobject observedobject environment environmentobject compositionlocal hilt dependency injection bindable compose `viewmodel` + `stateflow` + `collectasstatewithlifecycle()` = swiftui `@observable` class (ios 17+) jise view `@state` mein rakhta hai; purana swiftui tareeka `observableobject` + `@published` + `@stateobject`/`@observedobject`. shared values ke liye compose `compositionlocal` (di ke liye hilt) = swiftui `@environment(model.self)` (ios 17+) ya purana `@environmentobject`.">
+<section class="card topic" id="compose-viewmodel" data-search="compose vs swiftui: viewmodel, stateflow &amp; observable compose swiftui viewmodel stateflow mutablestateflow collectasstatewithlifecycle observable ios 17 observableobject published stateobject observedobject environment environmentobject compositionlocal hilt dependency injection bindable compose `viewmodel` + `stateflow` + `collectasstatewithlifecycle()` = swiftui `@observable` class (ios 17+) jise view `@state` mein rakhta hai; purana swiftui tareeka `observableobject` + `@published` + `@stateobject`/`@observedobject`. shared values ke liye compose `compositionlocal` (di ke liye hilt) = swiftui `@environment(model.self)` (ios 17+) ya purana `@environmentobject`. ">
   <h2><a class="anchor" href="#compose-viewmodel">21. Compose vs SwiftUI: ViewModel, StateFlow &amp; Observable</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1267,7 +1295,7 @@ struct Profile: View {
   <p class="note"><span class="note-label">Note</span> Compose <code>ViewModel</code> + <code>StateFlow</code> + <code>collectAsStateWithLifecycle()</code> = SwiftUI <code>@Observable</code> class (iOS 17+) jise view <code>@State</code> mein rakhta hai; purana SwiftUI tareeka <code>ObservableObject</code> + <code>@Published</code> + <code>@StateObject</code>/<code>@ObservedObject</code>. Shared values ke liye Compose <code>CompositionLocal</code> (DI ke liye Hilt) = SwiftUI <code>@Environment(Model.self)</code> (iOS 17+) ya purana <code>@EnvironmentObject</code>.</p>
 </section>
 
-<section class="card topic" id="compose-lists" data-search="compose vs swiftui: lists &amp; grids compose swiftui list lazycolumn lazyrow lazyverticalgrid items key identifiable foreach lazyvstack lazyhstack lazyvgrid griditem gridcells swipe delete ondelete compose `lazycolumn`/`lazyrow`/`lazyverticalgrid` = swiftui `list` ya `scrollview` + `lazyvstack`/`lazyhstack`/`lazyvgrid`. compose mein `items(..., key = { it.id })` se stable key dete ho, swiftui mein `identifiable` ka `id` (ya `foreach(users, id: \.id)`). swiftui `list` mein swipe-to-delete `.ondelete` built-in hai, compose mein khud banana padta hai.">
+<section class="card topic" id="compose-lists" data-search="compose vs swiftui: lists &amp; grids compose swiftui list lazycolumn lazyrow lazyverticalgrid items key identifiable foreach lazyvstack lazyhstack lazyvgrid griditem gridcells swipe delete ondelete compose `lazycolumn`/`lazyrow`/`lazyverticalgrid` = swiftui `list` ya `scrollview` + `lazyvstack`/`lazyhstack`/`lazyvgrid`. compose mein `items(..., key = { it.id })` se stable key dete ho, swiftui mein `identifiable` ka `id` (ya `foreach(users, id: \.id)`). swiftui `list` mein swipe-to-delete `.ondelete` built-in hai, compose mein khud banana padta hai. ">
   <h2><a class="anchor" href="#compose-lists">22. Compose vs SwiftUI: Lists &amp; grids</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1322,7 +1350,7 @@ LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())]) {
   <p class="note"><span class="note-label">Note</span> Compose <code>LazyColumn</code>/<code>LazyRow</code>/<code>LazyVerticalGrid</code> = SwiftUI <code>List</code> ya <code>ScrollView</code> + <code>LazyVStack</code>/<code>LazyHStack</code>/<code>LazyVGrid</code>. Compose mein <code>items(..., key = { it.id })</code> se stable key dete ho, SwiftUI mein <code>Identifiable</code> ka <code>id</code> (ya <code>ForEach(users, id: \.id)</code>). SwiftUI <code>List</code> mein swipe-to-delete <code>.onDelete</code> built-in hai, Compose mein khud banana padta hai.</p>
 </section>
 
-<section class="card topic" id="compose-navigation" data-search="compose vs swiftui: navigation, tabs, dialogs &amp; sheets compose swiftui navigation navhost navcontroller remembernavcontroller navigationstack navigationlink navigationdestination path tabview bottom nav navigationbar navigationbaritem alertdialog dialog alert sheet bottomsheet modalbottomsheet confirmationdialog compose `navhost` + `navcontroller` = swiftui `navigationstack` + `navigationlink(value:)` + `.navigationdestination(for:)`; programmatic stack ke liye swiftui mein `path` binding hai. bottom nav `navigationbar`/`navigationbaritem` = `tabview` + `.tabitem`. `alertdialog` = `.alert`, `modalbottomsheet` = `.sheet`, options wala dialog = `.confirmationdialog`.">
+<section class="card topic" id="compose-navigation" data-search="compose vs swiftui: navigation, tabs, dialogs &amp; sheets compose swiftui navigation navhost navcontroller remembernavcontroller navigationstack navigationlink navigationdestination path tabview bottom nav navigationbar navigationbaritem alertdialog dialog alert sheet bottomsheet modalbottomsheet confirmationdialog compose `navhost` + `navcontroller` = swiftui `navigationstack` + `navigationlink(value:)` + `.navigationdestination(for:)`; programmatic stack ke liye swiftui mein `path` binding hai. bottom nav `navigationbar`/`navigationbaritem` = `tabview` + `.tabitem`. `alertdialog` = `.alert`, `modalbottomsheet` = `.sheet`, options wala dialog = `.confirmationdialog`. ">
   <h2><a class="anchor" href="#compose-navigation">23. Compose vs SwiftUI: Navigation, tabs, dialogs &amp; sheets</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1409,7 +1437,7 @@ HomeScreen()
   <p class="note"><span class="note-label">Note</span> Compose <code>NavHost</code> + <code>NavController</code> = SwiftUI <code>NavigationStack</code> + <code>NavigationLink(value:)</code> + <code>.navigationDestination(for:)</code>; programmatic stack ke liye SwiftUI mein <code>path</code> binding hai. Bottom nav <code>NavigationBar</code>/<code>NavigationBarItem</code> = <code>TabView</code> + <code>.tabItem</code>. <code>AlertDialog</code> = <code>.alert</code>, <code>ModalBottomSheet</code> = <code>.sheet</code>, options wala dialog = <code>.confirmationDialog</code>.</p>
 </section>
 
-<section class="card topic" id="compose-effects" data-search="compose vs swiftui: side effects &amp; lifecycle compose swiftui side effect launched effect launchedeffect disposableeffect remembercoroutinescope task onappear ondisappear onchange lifecycle cancel coroutine compose `launchedeffect(key)` = swiftui `.task(id:)`, dono key badalne ya screen hatne pe kaam cancel karte hain. `disposableeffect` + `ondispose` = `.onappear`/`.ondisappear` ka joda; `remembercoroutinescope()` = click handler ke andar `task { }`. swiftui ka naya `.onchange(of:) { old, new in }` ios 17+ hai.">
+<section class="card topic" id="compose-effects" data-search="compose vs swiftui: side effects &amp; lifecycle compose swiftui side effect launched effect launchedeffect disposableeffect remembercoroutinescope task onappear ondisappear onchange lifecycle cancel coroutine compose `launchedeffect(key)` = swiftui `.task(id:)`, dono key badalne ya screen hatne pe kaam cancel karte hain. `disposableeffect` + `ondispose` = `.onappear`/`.ondisappear` ka joda; `remembercoroutinescope()` = click handler ke andar `task { }`. swiftui ka naya `.onchange(of:) { old, new in }` ios 17+ hai. ">
   <h2><a class="anchor" href="#compose-effects">24. Compose vs SwiftUI: Side effects &amp; lifecycle</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1460,7 +1488,7 @@ fun Profile(userId: String) {
   <p class="note"><span class="note-label">Note</span> Compose <code>LaunchedEffect(key)</code> = SwiftUI <code>.task(id:)</code>, dono key badalne ya screen hatne pe kaam cancel karte hain. <code>DisposableEffect</code> + <code>onDispose</code> = <code>.onAppear</code>/<code>.onDisappear</code> ka joda; <code>rememberCoroutineScope()</code> = click handler ke andar <code>Task { }</code>. SwiftUI ka naya <code>.onChange(of:) { old, new in }</code> iOS 17+ hai.</p>
 </section>
 
-<section class="card topic" id="compose-theming" data-search="compose vs swiftui: theming, colors &amp; dark mode compose swiftui theme theming materialtheme colorscheme darkcolorscheme lightcolorscheme issystemindarktheme typography tint font foregroundstyle colorscheme preferredcolorscheme dark mode dynamic color compose mein theming `materialtheme(colorscheme = ...)` se hoti hai aur colors `materialtheme.colorscheme.primary` se padhte ho; swiftui mein built-in semantic styles hain (`.font(.title)`, `.foregroundstyle`, `.tint`). dark mode compose `issystemindarktheme()` se khud choose karta hai, swiftui system follow karta hai aur `@environment(\.colorscheme)` se pata chalta hai; force karna ho toh `.preferredcolorscheme(.dark)`.">
+<section class="card topic" id="compose-theming" data-search="compose vs swiftui: theming, colors &amp; dark mode compose swiftui theme theming materialtheme colorscheme darkcolorscheme lightcolorscheme issystemindarktheme typography tint font foregroundstyle colorscheme preferredcolorscheme dark mode dynamic color compose mein theming `materialtheme(colorscheme = ...)` se hoti hai aur colors `materialtheme.colorscheme.primary` se padhte ho; swiftui mein built-in semantic styles hain (`.font(.title)`, `.foregroundstyle`, `.tint`). dark mode compose `issystemindarktheme()` se khud choose karta hai, swiftui system follow karta hai aur `@environment(\.colorscheme)` se pata chalta hai; force karna ho toh `.preferredcolorscheme(.dark)`. ">
   <h2><a class="anchor" href="#compose-theming">25. Compose vs SwiftUI: Theming, colors &amp; dark mode</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1506,7 +1534,7 @@ ContentView()
   <p class="note"><span class="note-label">Note</span> Compose mein theming <code>MaterialTheme(colorScheme = ...)</code> se hoti hai aur colors <code>MaterialTheme.colorScheme.primary</code> se padhte ho; SwiftUI mein built-in semantic styles hain (<code>.font(.title)</code>, <code>.foregroundStyle</code>, <code>.tint</code>). Dark mode Compose <code>isSystemInDarkTheme()</code> se khud choose karta hai, SwiftUI system follow karta hai aur <code>@Environment(\.colorScheme)</code> se pata chalta hai; force karna ho toh <code>.preferredColorScheme(.dark)</code>.</p>
 </section>
 
-<section class="card topic" id="compose-animations" data-search="compose vs swiftui: animations compose swiftui animation animateddpasstate animatedvisibility withanimation animation value transition animatedcontent visibility compose `animatedpasstate` target value ki taraf khud animate karta hai, swiftui mein `withanimation { }` state change ko animate karta hai ya `.animation(.default, value:)` modifier lagta hai. `animatedvisibility` = `if` condition + `.transition(.opacity)` (animation ke andar state badlo).">
+<section class="card topic" id="compose-animations" data-search="compose vs swiftui: animations compose swiftui animation animateddpasstate animatedvisibility withanimation animation value transition animatedcontent visibility compose `animatedpasstate` target value ki taraf khud animate karta hai, swiftui mein `withanimation { }` state change ko animate karta hai ya `.animation(.default, value:)` modifier lagta hai. `animatedvisibility` = `if` condition + `.transition(.opacity)` (animation ke andar state badlo). ">
   <h2><a class="anchor" href="#compose-animations">26. Compose vs SwiftUI: Animations</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1556,7 +1584,7 @@ AnimatedVisibility(visible = big) {
   <p class="note"><span class="note-label">Note</span> Compose <code>animateDpAsState</code> target value ki taraf khud animate karta hai, SwiftUI mein <code>withAnimation { }</code> state change ko animate karta hai ya <code>.animation(.default, value:)</code> modifier lagta hai. <code>AnimatedVisibility</code> = <code>if</code> condition + <code>.transition(.opacity)</code> (animation ke andar state badlo).</p>
 </section>
 
-<section class="card topic" id="compose-images" data-search="compose vs swiftui: loading images from url compose swiftui image loading coil asyncimage url phase placeholder progressview contentscale resizable scaledtofill compose mein url se image ke liye coil library ka `asyncimage` chahiye, swiftui mein `asyncimage` built-in hai aur `phase` (`.empty`/`.success`/`.failure`) se placeholder aur error dikhate ho. coil mein caching aur placeholders zyada configurable hain.">
+<section class="card topic" id="compose-images" data-search="compose vs swiftui: loading images from url compose swiftui image loading coil asyncimage url phase placeholder progressview contentscale resizable scaledtofill compose mein url se image ke liye coil library ka `asyncimage` chahiye, swiftui mein `asyncimage` built-in hai aur `phase` (`.empty`/`.success`/`.failure`) se placeholder aur error dikhate ho. coil mein caching aur placeholders zyada configurable hain. ">
   <h2><a class="anchor" href="#compose-images">27. Compose vs SwiftUI: Loading images from URL</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1593,7 +1621,7 @@ AsyncImage(url: URL(string: &quot;https://example.com/photo.png&quot;)) { phase 
   <p class="note"><span class="note-label">Note</span> Compose mein URL se image ke liye Coil library ka <code>AsyncImage</code> chahiye, SwiftUI mein <code>AsyncImage</code> built-in hai aur <code>phase</code> (<code>.empty</code>/<code>.success</code>/<code>.failure</code>) se placeholder aur error dikhate ho. Coil mein caching aur placeholders zyada configurable hain.</p>
 </section>
 
-<section class="card topic" id="compose-performance" data-search="compose vs swiftui: recomposition &amp; performance compose swiftui recomposition recompose body re-evaluation stable keys key identifiable skippable performance derivedstateof equatable lazy list diffing snapshot compose recomposition sirf un composables ko dobara chalata hai jo badli hui state padhte hain; swiftui `body` ko dobara evaluate karta hai aur phir diff karke ui update karta hai. dono mein kaam ek hi hai: state ko chhote child views mein padho aur lists mein stable `key` / `identifiable` id do, warna scroll/delete pe galat item ki state dikh sakti hai.">
+<section class="card topic" id="compose-performance" data-search="compose vs swiftui: recomposition &amp; performance compose swiftui recomposition recompose body re-evaluation stable keys key identifiable skippable performance derivedstateof equatable lazy list diffing snapshot compose recomposition sirf un composables ko dobara chalata hai jo badli hui state padhte hain; swiftui `body` ko dobara evaluate karta hai aur phir diff karke ui update karta hai. dono mein kaam ek hi hai: state ko chhote child views mein padho aur lists mein stable `key` / `identifiable` id do, warna scroll/delete pe galat item ki state dikh sakti hai. ">
   <h2><a class="anchor" href="#compose-performance">28. Compose vs SwiftUI: Recomposition &amp; performance</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1648,7 +1676,7 @@ struct CountLabel: View {
   <p class="note"><span class="note-label">Note</span> Compose recomposition sirf un composables ko dobara chalata hai jo badli hui state padhte hain; SwiftUI <code>body</code> ko dobara evaluate karta hai aur phir diff karke UI update karta hai. Dono mein kaam ek hi hai: state ko chhote child views mein padho aur lists mein stable <code>key</code> / <code>Identifiable</code> id do, warna scroll/delete pe galat item ki state dikh sakti hai.</p>
 </section>
 
-<section class="card topic" id="compose-todo" data-search="compose vs swiftui: mini project (todo list add/delete) compose swiftui todo list mini project example add delete mutablestatelist outlinedtextfield iconbutton swipe ondelete identifiable uuid lazycolumn poora screen ek hi pattern hai: input state (`text`) + list state (`todos`). compose mein `mutablestatelistof` list ke add/remove pe recompose karwata hai aur `key = { it.id }` deta hai; swiftui mein `@state` array + `identifiable` `todo`, aur `.ondelete` se swipe-to-delete free milta hai. delete button ke liye swiftui mein `.buttonstyle(.borderless)` lagaya taaki row ka poora tap na le.">
+<section class="card topic" id="compose-todo" data-search="compose vs swiftui: mini project (todo list add/delete) compose swiftui todo list mini project example add delete mutablestatelist outlinedtextfield iconbutton swipe ondelete identifiable uuid lazycolumn poora screen ek hi pattern hai: input state (`text`) + list state (`todos`). compose mein `mutablestatelistof` list ke add/remove pe recompose karwata hai aur `key = { it.id }` deta hai; swiftui mein `@state` array + `identifiable` `todo`, aur `.ondelete` se swipe-to-delete free milta hai. delete button ke liye swiftui mein `.buttonstyle(.borderless)` lagaya taaki row ka poora tap na le. ">
   <h2><a class="anchor" href="#compose-todo">29. Compose vs SwiftUI: Mini project (todo list add/delete)</a></h2>
   <div class="compare">
 <div class="pane pane-kotlin">
@@ -1750,6 +1778,495 @@ struct TodoScreen: View {
   <p class="note"><span class="note-label">Note</span> Poora screen ek hi pattern hai: input state (<code>text</code>) + list state (<code>todos</code>). Compose mein <code>mutableStateListOf</code> list ke add/remove pe recompose karwata hai aur <code>key = { it.id }</code> deta hai; SwiftUI mein <code>@State</code> array + <code>Identifiable</code> <code>Todo</code>, aur <code>.onDelete</code> se swipe-to-delete free milta hai. Delete button ke liye SwiftUI mein <code>.buttonStyle(.borderless)</code> lagaya taaki row ka poora tap na le.</p>
 </section>
 
+<div class="group-banner group-banner-arch" id="android-ios-architecture" data-only-empty>
+  <h2>Android → iOS app architecture</h2>
+  <p>Android (Kotlin) developer ke liye iOS app architecture ka map: app lifecycle aur screen lifecycle, Activity / Fragment / Intent / deep links, screens ke beech data passing, aur <code>@Environment</code> vs CompositionLocal vs Hilt. Mapping tables + side-by-side code + Hinglish notes.</p>
+</div>
+
+<section class="card topic" id="arch-app-lifecycle" data-search="android → ios: app lifecycle app lifecycle scenephase scene phase states not running inactive active background suspended activity oncreate onstart onresume onpause onstop ondestroy scenedelegate willconnectto scenewillenterforeground scenedidbecomeactive scenewillresignactive scenedidenterbackground scenediddisconnect applicationwillterminate processlifecycleowner defaultlifecycleobserver uiapplicationdelegateadaptor ios ke 5 states (not running, inactive, active, background, suspended) mein se swiftui sirf 3 `scenephase` values deta hai: `.active`, `.inactive`, `.background`. android mein ek activity ka lifecycle `oncreate`...`ondestroy` hai, jabki poore app ka foreground/background `processlifecycleowner` + `defaultlifecycleobserver` se milta hai (rotation pe ye events nahi bhejta). swiftui mein wahi kaam `app` mein `@environment(\.scenephase)` + `.onchange(of:)` karta hai, aur purane uikit callbacks ke liye `@uiapplicationdelegateadaptor`. ios pe terminate guaranteed nahi, isliye state `.background` mein save karo. ios ke app states (apple ka model) state matlab not running app launch nahi hua, ya terminate ho chuka hai inactive foreground mein hai, par events receive nahi kar raha (jaise call aana, app switcher, control center) active foreground mein hai aur events receive kar raha hai background background mein hai aur code chala raha hai (thodi der ke liye) suspended background mein hai, memory mein hai, par code nahi chal raha lifecycle callbacks mapping android (activity) uikit (uiscenedelegate / appdelegate) swiftui `scenephase` `oncreate` `scene(_:willconnectto:options:)` + appdelegate `application(_:didfinishlaunchingwithoptions:)` app struct / `windowgroup` banta hai (alag phase nahi) `onstart` `scenewillenterforeground(_:)` `.inactive` (foreground mein aa raha hai) `onresume` `scenedidbecomeactive(_:)` `.active` `onpause` `scenewillresignactive(_:)` `.inactive` `onstop` `scenedidenterbackground(_:)` `.background` `ondestroy` `scenediddisconnect(_:)` / `applicationwillterminate(_:)` (guaranteed nahi) koi callback nahi, terminate kabhi bhi ho sakta hai">
+  <h2><a class="anchor" href="#arch-app-lifecycle">30. Android → iOS: App lifecycle</a></h2>
+  <div class="map-table">
+    <h3>iOS ke app states (Apple ka model)</h3>
+    <div class="table-scroll"><table>
+        <thead><tr><th>State</th><th>Matlab</th></tr></thead>
+        <tbody>
+          <tr><td>Not running</td><td>App launch nahi hua, ya terminate ho chuka hai</td></tr>
+          <tr><td>Inactive</td><td>Foreground mein hai, par events receive nahi kar raha (jaise call aana, app switcher, Control Center)</td></tr>
+          <tr><td>Active</td><td>Foreground mein hai aur events receive kar raha hai</td></tr>
+          <tr><td>Background</td><td>Background mein hai aur code chala raha hai (thodi der ke liye)</td></tr>
+          <tr><td>Suspended</td><td>Background mein hai, memory mein hai, par code nahi chal raha</td></tr>
+        </tbody>
+    </table></div>
+  </div>
+  <div class="map-table">
+    <h3>Lifecycle callbacks mapping</h3>
+    <div class="table-scroll"><table>
+        <thead><tr><th>Android (Activity)</th><th>UIKit (UISceneDelegate / AppDelegate)</th><th>SwiftUI <code>scenePhase</code></th></tr></thead>
+        <tbody>
+          <tr><td><code>onCreate</code></td><td><code>scene(_:willConnectTo:options:)</code> + AppDelegate <code>application(_:didFinishLaunchingWithOptions:)</code></td><td>App struct / <code>WindowGroup</code> banta hai (alag phase nahi)</td></tr>
+          <tr><td><code>onStart</code></td><td><code>sceneWillEnterForeground(_:)</code></td><td><code>.inactive</code> (foreground mein aa raha hai)</td></tr>
+          <tr><td><code>onResume</code></td><td><code>sceneDidBecomeActive(_:)</code></td><td><code>.active</code></td></tr>
+          <tr><td><code>onPause</code></td><td><code>sceneWillResignActive(_:)</code></td><td><code>.inactive</code></td></tr>
+          <tr><td><code>onStop</code></td><td><code>sceneDidEnterBackground(_:)</code></td><td><code>.background</code></td></tr>
+          <tr><td><code>onDestroy</code></td><td><code>sceneDidDisconnect(_:)</code> / <code>applicationWillTerminate(_:)</code> (guaranteed nahi)</td><td>koi callback nahi, terminate kabhi bhi ho sakta hai</td></tr>
+        </tbody>
+    </table></div>
+  </div>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Android (Kotlin)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">class MyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        // dependency: androidx.lifecycle:lifecycle-process
+        ProcessLifecycleOwner.get().lifecycle.addObserver(
+            object : DefaultLifecycleObserver {
+                override fun onStart(owner: LifecycleOwner) {
+                    // poora app foreground mein aaya
+                }
+
+                override fun onStop(owner: LifecycleOwner) {
+                    // poora app background mein gaya
+                    saveState()
+                }
+            }
+        )
+    }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">iOS (Swift)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">@main
+struct MyApp: App {
+    // UIKit AppDelegate callbacks chahiye toh adaptor
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+        .onChange(of: scenePhase) { oldPhase, newPhase in   // iOS 17+
+            switch newPhase {
+            case .active:
+                print(&quot;active&quot;)
+            case .inactive:
+                print(&quot;inactive&quot;)
+            case .background:
+                saveState()        // save yahin karo
+            @unknown default:
+                break
+            }
+        }
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions:
+            [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -&gt; Bool {
+        // app launch setup (push registration, SDK init)
+        return true
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> iOS ke 5 states (Not running, Inactive, Active, Background, Suspended) mein se SwiftUI sirf 3 <code>scenePhase</code> values deta hai: <code>.active</code>, <code>.inactive</code>, <code>.background</code>. Android mein ek Activity ka lifecycle <code>onCreate</code>...<code>onDestroy</code> hai, jabki poore app ka foreground/background <code>ProcessLifecycleOwner</code> + <code>DefaultLifecycleObserver</code> se milta hai (rotation pe ye events nahi bhejta). SwiftUI mein wahi kaam <code>App</code> mein <code>@Environment(\.scenePhase)</code> + <code>.onChange(of:)</code> karta hai, aur purane UIKit callbacks ke liye <code>@UIApplicationDelegateAdaptor</code>. iOS pe terminate guaranteed nahi, isliye state <code>.background</code> mein save karo.</p>
+</section>
+
+<section class="card topic" id="arch-screen-lifecycle" data-search="android → ios: screen lifecycle screen lifecycle fragment activity viewdidload viewwillappear viewdidappear viewwilldisappear viewdiddisappear onappear ondisappear task launched effect launchedeffect disposableeffect lifecyclescope rotation recreate bgtaskscheduler background modes workmanager service terminate gotchas: (1) ios rotation pe screen recreate nahi hoti jaise android activity hoti hai, layout bas adjust hota hai; android mein bhi `android:configchanges` se recreate rok sakte ho. (2) ios pe background execution bahut limited hai: `bgtaskscheduler` aur background modes hain, android ke `service`/`workmanager` jitna free nahi. (3) ios pe terminate pe rely mat karo, data `.background` mein save karo. swiftui `.task` aur compose `launchedeffect` dono screen hatne pe apna kaam cancel kar dete hain. screen callbacks mapping android (activity / fragment) uikit (uiviewcontroller) swiftui compose `oncreate` / `oncreateview` `viewdidload` (ek baar) `init` (struct baar-baar ban sakta hai) pehli composition `onstart` `viewwillappear(_:)` `.onappear` (visible hone pe) `launchedeffect` start `onresume` `viewdidappear(_:)` — — `onpause` `viewwilldisappear(_:)` — — `onstop` `viewdiddisappear(_:)` `.ondisappear` `disposableeffect` ka `ondispose` `ondestroy` / `ondestroyview` (deinited) `.task` view hatne pe auto-cancel `launchedeffect` cancel / `viewlifecycleowner.lifecyclescope`">
+  <h2><a class="anchor" href="#arch-screen-lifecycle">31. Android → iOS: Screen lifecycle</a></h2>
+  <div class="map-table">
+    <h3>Screen callbacks mapping</h3>
+    <div class="table-scroll"><table>
+        <thead><tr><th>Android (Activity / Fragment)</th><th>UIKit (UIViewController)</th><th>SwiftUI</th><th>Compose</th></tr></thead>
+        <tbody>
+          <tr><td><code>onCreate</code> / <code>onCreateView</code></td><td><code>viewDidLoad</code> (ek baar)</td><td><code>init</code> (struct baar-baar ban sakta hai)</td><td>pehli composition</td></tr>
+          <tr><td><code>onStart</code></td><td><code>viewWillAppear(_:)</code></td><td><code>.onAppear</code> (visible hone pe)</td><td><code>LaunchedEffect</code> start</td></tr>
+          <tr><td><code>onResume</code></td><td><code>viewDidAppear(_:)</code></td><td>—</td><td>—</td></tr>
+          <tr><td><code>onPause</code></td><td><code>viewWillDisappear(_:)</code></td><td>—</td><td>—</td></tr>
+          <tr><td><code>onStop</code></td><td><code>viewDidDisappear(_:)</code></td><td><code>.onDisappear</code></td><td><code>DisposableEffect</code> ka <code>onDispose</code></td></tr>
+          <tr><td><code>onDestroy</code> / <code>onDestroyView</code></td><td>(deinited)</td><td><code>.task</code> view hatne pe auto-cancel</td><td><code>LaunchedEffect</code> cancel / <code>viewLifecycleOwner.lifecycleScope</code></td></tr>
+        </tbody>
+    </table></div>
+  </div>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Android (Kotlin)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">class ProfileFragment : Fragment() {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        viewLifecycleOwner.lifecycleScope.launch {
+            // view destroy hone pe auto-cancel
+            viewModel.load()
+        }
+    }
+}
+
+@Composable
+fun ProfileScreen(userId: String) {
+    LaunchedEffect(userId) {
+        load(userId)             // leave karne pe cancel
+    }
+    DisposableEffect(Unit) {
+        val sub = subscribe()
+        onDispose { sub.cancel() }
+    }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">iOS (Swift)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">final class ProfileViewController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()      // ek baar: setup
+    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+    }
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+    }
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+    }
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+    }
+}
+
+struct ProfileScreen: View {
+    let userId: String
+
+    var body: some View {
+        Text(&quot;Profile \(userId)&quot;)
+            .onAppear { print(&quot;visible&quot;) }
+            .onDisappear { print(&quot;hidden&quot;) }
+            .task(id: userId) {  // disappear / id change pe cancel
+                await load(userId)
+            }
+    }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Gotchas: (1) iOS rotation pe screen recreate nahi hoti jaise Android Activity hoti hai, layout bas adjust hota hai; Android mein bhi <code>android:configChanges</code> se recreate rok sakte ho. (2) iOS pe background execution bahut limited hai: <code>BGTaskScheduler</code> aur background modes hain, Android ke <code>Service</code>/<code>WorkManager</code> jitna free nahi. (3) iOS pe terminate pe rely mat karo, data <code>.background</code> mein save karo. SwiftUI <code>.task</code> aur Compose <code>LaunchedEffect</code> dono screen hatne pe apna kaam cancel kar dete hain.</p>
+</section>
+
+<section class="card topic" id="arch-intents" data-search="android → ios: activity / fragment / intent / deep links activity fragment intent explicit implicit deep link deeplink universal links app links associated domains apple-app-site-association assetlinks.json url scheme info.plist intent-filter onopenurl navigationpath application windowgroup broadcastreceiver notificationcenter service workmanager bgtaskscheduler savedinstancestate scenestorage startactivityforresult sharelink openurl app intents siri shortcuts fullscreencover fullscreencover sabse bada mental shift: ios mein activity/intent jaisa koi object nahi hai jo doosri screen start kare. screens swiftui `view` hain aur navigation `navigationstack` ke `path` se hoti hai; modal ke liye `.sheet` / `.fullscreencover`. dhyaan do: ios ka &quot;app intents&quot; framework siri/shortcuts ke liye hai, android `intent` ka replacement nahi. deep link android mein manifest `intent-filter` + navigation `deeplinks` se aata hai, swiftui mein `.onopenurl` url deta hai aur tum khud `navigationpath` mein append karte ho. verified links ke liye android `assetlinks.json`, ios `apple-app-site-association` server pe rakhta hai. building blocks mapping android ios `application` + launcher `activity` `@main` `app` + `windowgroup` `activity` (ek screen) swiftui `view` / uikit `uiviewcontroller` `fragment` reusable `view` / child `uiviewcontroller` explicit `intent` (`startactivity`) `navigationstack` + `navigationlink` / `.navigationdestination`, `.sheet`, `.fullscreencover` `startactivityforresult` / activity result api closure callback / `@binding` implicit `intent` (action_view, action_send) `openurl` (`tel:`, `mailto:`), `sharelink` `broadcastreceiver` `notificationcenter` `service` / `workmanager` `bgtaskscheduler` (limited background time) `savedinstancestate` (`bundle`) `@scenestorage` deep links android ios custom scheme: manifest `intent-filter` (`myapp://...`) custom url scheme: info.plist `cfbundleurltypes` app links: verified `https` + `assetlinks.json` on server universal links: associated domains entitlement + `apple-app-site-association` on server">
+  <h2><a class="anchor" href="#arch-intents">32. Android → iOS: Activity / Fragment / Intent / deep links</a></h2>
+  <div class="map-table">
+    <h3>Building blocks mapping</h3>
+    <div class="table-scroll"><table>
+        <thead><tr><th>Android</th><th>iOS</th></tr></thead>
+        <tbody>
+          <tr><td><code>Application</code> + launcher <code>Activity</code></td><td><code>@main</code> <code>App</code> + <code>WindowGroup</code></td></tr>
+          <tr><td><code>Activity</code> (ek screen)</td><td>SwiftUI <code>View</code> / UIKit <code>UIViewController</code></td></tr>
+          <tr><td><code>Fragment</code></td><td>reusable <code>View</code> / child <code>UIViewController</code></td></tr>
+          <tr><td>Explicit <code>Intent</code> (<code>startActivity</code>)</td><td><code>NavigationStack</code> + <code>NavigationLink</code> / <code>.navigationDestination</code>, <code>.sheet</code>, <code>.fullScreenCover</code></td></tr>
+          <tr><td><code>startActivityForResult</code> / Activity Result API</td><td>closure callback / <code>@Binding</code></td></tr>
+          <tr><td>Implicit <code>Intent</code> (ACTION_VIEW, ACTION_SEND)</td><td><code>openURL</code> (<code>tel:</code>, <code>mailto:</code>), <code>ShareLink</code></td></tr>
+          <tr><td><code>BroadcastReceiver</code></td><td><code>NotificationCenter</code></td></tr>
+          <tr><td><code>Service</code> / <code>WorkManager</code></td><td><code>BGTaskScheduler</code> (limited background time)</td></tr>
+          <tr><td><code>savedInstanceState</code> (<code>Bundle</code>)</td><td><code>@SceneStorage</code></td></tr>
+        </tbody>
+    </table></div>
+  </div>
+  <div class="map-table">
+    <h3>Deep links</h3>
+    <div class="table-scroll"><table>
+        <thead><tr><th>Android</th><th>iOS</th></tr></thead>
+        <tbody>
+          <tr><td>Custom scheme: manifest <code>intent-filter</code> (<code>myapp://...</code>)</td><td>Custom URL scheme: Info.plist <code>CFBundleURLTypes</code></td></tr>
+          <tr><td>App Links: verified <code>https</code> + <code>assetlinks.json</code> on server</td><td>Universal Links: Associated Domains entitlement + <code>apple-app-site-association</code> on server</td></tr>
+        </tbody>
+    </table></div>
+  </div>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Android (Kotlin)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">&lt;!-- AndroidManifest.xml --&gt;
+&lt;activity android:name=&quot;.MainActivity&quot; android:exported=&quot;true&quot;&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot; /&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot; /&gt;
+    &lt;/intent-filter&gt;
+
+    &lt;!-- custom scheme: myapp://todo/42 --&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot; /&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot; /&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot; /&gt;
+        &lt;data android:scheme=&quot;myapp&quot; android:host=&quot;todo&quot; /&gt;
+    &lt;/intent-filter&gt;
+
+    &lt;!-- App Links: https://example.com/todo/42 --&gt;
+    &lt;intent-filter android:autoVerify=&quot;true&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot; /&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot; /&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot; /&gt;
+        &lt;data android:scheme=&quot;https&quot; android:host=&quot;example.com&quot;
+              android:pathPrefix=&quot;/todo&quot; /&gt;
+    &lt;/intent-filter&gt;
+&lt;/activity&gt;
+
+// Navigation Compose: deep link destination
+NavHost(navController, startDestination = &quot;home&quot;) {
+    composable(&quot;home&quot;) { HomeScreen() }
+    composable(
+        route = &quot;detail/{id}&quot;,
+        deepLinks = listOf(
+            navDeepLink { uriPattern = &quot;myapp://todo/{id}&quot; },
+            navDeepLink { uriPattern = &quot;https://example.com/todo/{id}&quot; },
+        ),
+    ) { entry -&gt;
+        DetailScreen(id = entry.arguments?.getString(&quot;id&quot;))
+    }
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">iOS (Swift)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">@main
+struct ShopApp: App {
+    @State private var path = NavigationPath()
+
+    var body: some Scene {
+        WindowGroup {
+            NavigationStack(path: $path) {
+                HomeView()
+                    .navigationDestination(for: String.self) { id in
+                        DetailView(id: id)
+                    }
+            }
+            // myapp://todo/42  ya  https://example.com/todo/42
+            .onOpenURL { url in
+                let parts = url.pathComponents.filter { $0 != &quot;/&quot; }
+                if url.host == &quot;todo&quot;, let id = parts.first {
+                    path.append(id)       // detail push
+                } else if parts.first == &quot;todo&quot;, parts.count &gt; 1 {
+                    path.append(parts[1])
+                }
+            }
+        }
+    }
+}
+
+// Info.plist (custom scheme):
+// CFBundleURLTypes -&gt; CFBundleURLSchemes -&gt; [ &quot;myapp&quot; ]
+// Universal Links: Signing &amp; Capabilities -&gt; Associated Domains
+//   applinks:example.com</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Sabse bada mental shift: iOS mein Activity/Intent jaisa koi object nahi hai jo doosri screen start kare. Screens SwiftUI <code>View</code> hain aur navigation <code>NavigationStack</code> ke <code>path</code> se hoti hai; modal ke liye <code>.sheet</code> / <code>.fullScreenCover</code>. Dhyaan do: iOS ka &quot;App Intents&quot; framework Siri/Shortcuts ke liye hai, Android <code>Intent</code> ka replacement nahi. Deep link Android mein manifest <code>intent-filter</code> + Navigation <code>deepLinks</code> se aata hai, SwiftUI mein <code>.onOpenURL</code> URL deta hai aur tum khud <code>NavigationPath</code> mein append karte ho. Verified links ke liye Android <code>assetlinks.json</code>, iOS <code>apple-app-site-association</code> server pe rakhta hai.</p>
+</section>
+
+<section class="card topic" id="arch-data-passing" data-search="android → ios: data passing between screens data passing parent child init params bundle nav args composable params binding closure callback lambda fragment result api shared observable environment shared viewmodel activityviewmodels hoisted navigationdestination hashable safe args type-safe routes sharedpreferences datastore appstorage userdefaults room swiftdata core data encryptedsharedpreferences keychain event bus notificationcenter flow asyncstream combine app groups widget rule of thumb (dono platforms): neeche bhejna hai (parent → child) = init / function params; upar bhejna hai (child → parent) = `@binding` ya closure callback; har jagah chahiye = `@environment` (ios 17+ `@observable` object) ya shared viewmodel (`activityviewmodels()`). navigation ke saath data: swiftui `navigationdestination(for:)` ko `hashable` value chahiye, android navigation 2.8+ mein type-safe `@serializable` routes (purana tareeka safe args / string routes). storage &amp; communication mapping android ios `sharedpreferences` / `datastore` `@appstorage` / `userdefaults` `room` `swiftdata` (ios 17+) / `core data` `encryptedsharedpreferences` keychain event bus (jaise shared `flow`) `notificationcenter` `flow` / `stateflow` `asyncstream` / combine widget / extension ke saath data share app groups (`userdefaults(suitename:)`)">
+  <h2><a class="anchor" href="#arch-data-passing">33. Android → iOS: Data passing between screens</a></h2>
+  <div class="map-table">
+    <h3>Storage &amp; communication mapping</h3>
+    <div class="table-scroll"><table>
+        <thead><tr><th>Android</th><th>iOS</th></tr></thead>
+        <tbody>
+          <tr><td><code>SharedPreferences</code> / <code>DataStore</code></td><td><code>@AppStorage</code> / <code>UserDefaults</code></td></tr>
+          <tr><td><code>Room</code></td><td><code>SwiftData</code> (iOS 17+) / <code>Core Data</code></td></tr>
+          <tr><td><code>EncryptedSharedPreferences</code></td><td>Keychain</td></tr>
+          <tr><td>Event bus (jaise shared <code>Flow</code>)</td><td><code>NotificationCenter</code></td></tr>
+          <tr><td><code>Flow</code> / <code>StateFlow</code></td><td><code>AsyncStream</code> / Combine</td></tr>
+          <tr><td>Widget / extension ke saath data share</td><td>App Groups (<code>UserDefaults(suiteName:)</code>)</td></tr>
+        </tbody>
+    </table></div>
+  </div>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Android (Kotlin)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">// 1. Parent -&gt; child: composable params / nav args
+@Composable
+fun DetailScreen(itemId: String, onBack: () -&gt; Unit) { }
+
+// 2. Child -&gt; parent: callback lambda
+@Composable
+fun Editor(text: String, onTextChange: (String) -&gt; Unit) {
+    OutlinedTextField(value = text, onValueChange = onTextChange)
+}
+
+// Fragment result API (child -&gt; parent)
+setFragmentResult(&quot;pick&quot;, bundleOf(&quot;value&quot; to &quot;ok&quot;))
+// parent:
+setFragmentResultListener(&quot;pick&quot;) { _, bundle -&gt;
+    val value = bundle.getString(&quot;value&quot;)
+}
+
+// 3. Shared: activity-scoped ViewModel
+class DetailFragment : Fragment() {
+    private val sharedVm: CartViewModel by activityViewModels()
+}
+
+// 4. Type-safe navigation (Navigation 2.8+)
+@Serializable
+data class Detail(val id: String)
+
+composable&lt;Detail&gt; { entry -&gt;
+    val args = entry.toRoute&lt;Detail&gt;()
+    DetailScreen(itemId = args.id, onBack = {})
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">iOS (Swift)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">// 1. Parent -&gt; child: init params
+struct DetailScreen: View {
+    let itemId: String
+    var body: some View { Text(&quot;Item \(itemId)&quot;) }
+}
+
+// 2. Child -&gt; parent: @Binding ya closure
+struct Editor: View {
+    @Binding var text: String
+    let onDone: () -&gt; Void
+
+    var body: some View {
+        TextField(&quot;Text&quot;, text: $text)
+        Button(&quot;Done&quot;, action: onDone)
+    }
+}
+// parent: Editor(text: $draft) { save() }
+
+// 3. Shared: @Observable + .environment (iOS 17+)
+@Observable
+final class CartStore { var count = 0 }
+
+struct CartBadge: View {
+    @Environment(CartStore.self) private var cart
+    var body: some View { Text(&quot;\(cart.count)&quot;) }
+}
+
+// 4. Navigation values: Hashable route
+struct Detail: Hashable { let id: String }
+
+NavigationStack {
+    NavigationLink(&quot;Open&quot;, value: Detail(id: &quot;42&quot;))
+        .navigationDestination(for: Detail.self) { route in
+            DetailScreen(itemId: route.id)
+        }
+}</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> Rule of thumb (dono platforms): neeche bhejna hai (parent → child) = init / function params; upar bhejna hai (child → parent) = <code>@Binding</code> ya closure callback; har jagah chahiye = <code>@Environment</code> (iOS 17+ <code>@Observable</code> object) ya shared ViewModel (<code>activityViewModels()</code>). Navigation ke saath data: SwiftUI <code>navigationDestination(for:)</code> ko <code>Hashable</code> value chahiye, Android Navigation 2.8+ mein type-safe <code>@Serializable</code> routes (purana tareeka Safe Args / string routes).</p>
+</section>
+
+<section class="card topic" id="arch-environment" data-search="android → ios: @environment vs compositionlocal vs hilt environment swiftui compositionlocal hilt di dependency injection observable cartstore entry macro xcode 16 dismiss colorscheme openurl locale staticcompositionlocalof compositionlocalprovider localx current provides inject singleton activityviewmodels issystemindarktheme popbackstack localurihandler localconfiguration crash not provided swiftui `@environment` ek hi jagah do kaam karta hai: built-in values (`\.dismiss`, `\.colorscheme`, `\.openurl`) aur injected objects (`@environment(cartstore.self)`, ios 17+). compose mein ui-tree values ke liye `compositionlocal` hai, aur object graph/di ke liye hilt (`@provides @singleton`, `@inject`). custom swiftui value ke liye `@entry` xcode 16+ ka macro hai (purana tareeka `environmentkey`). gotcha: agar `@environment(cartstore.self)` non-optional hai aur kisi ancestor ne `.environment(cart)` nahi diya, app runtime pe crash karta hai, bilkul `staticcompositionlocalof { error(&quot;not provided&quot;) }` jaisa; optional banana ho toh `cartstore?` likho. built-in values mapping swiftui `@environment` android / compose `\.colorscheme` `issystemindarktheme()` `\.dismiss` `navcontroller.popbackstack()` `\.openurl` `localurihandler.current.openuri(...)` `\.locale` `localconfiguration.current.locales`">
+  <h2><a class="anchor" href="#arch-environment">34. Android → iOS: @Environment vs CompositionLocal vs Hilt</a></h2>
+  <div class="map-table">
+    <h3>Built-in values mapping</h3>
+    <div class="table-scroll"><table>
+        <thead><tr><th>SwiftUI <code>@Environment</code></th><th>Android / Compose</th></tr></thead>
+        <tbody>
+          <tr><td><code>\.colorScheme</code></td><td><code>isSystemInDarkTheme()</code></td></tr>
+          <tr><td><code>\.dismiss</code></td><td><code>navController.popBackStack()</code></td></tr>
+          <tr><td><code>\.openURL</code></td><td><code>LocalUriHandler.current.openUri(...)</code></td></tr>
+          <tr><td><code>\.locale</code></td><td><code>LocalConfiguration.current.locales</code></td></tr>
+        </tbody>
+    </table></div>
+  </div>
+  <div class="compare">
+<div class="pane pane-kotlin">
+  <div class="pane-head"><span class="lang-badge">Android (Kotlin)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-kotlin">// CompositionLocal: Compose tree ke andar value
+val LocalCart = staticCompositionLocalOf&lt;CartStore&gt; {
+    error(&quot;CartStore not provided&quot;)
+}
+
+@Composable
+fun AppRoot(cart: CartStore) {
+    CompositionLocalProvider(LocalCart provides cart) {
+        CartBadge()
+    }
+}
+
+@Composable
+fun CartBadge() {
+    val cart = LocalCart.current
+    Text(&quot;Items: ${cart.count}&quot;)
+}
+
+// Hilt: DI container
+@Module
+@InstallIn(SingletonComponent::class)
+object AppModule {
+    @Provides
+    @Singleton
+    fun provideCartStore(): CartStore = CartStore()
+}
+
+@HiltViewModel
+class CartViewModel @Inject constructor(
+    private val cart: CartStore,
+) : ViewModel()
+
+// screens ke beech shared ViewModel
+class CheckoutFragment : Fragment() {
+    private val cartVm: CartViewModel by activityViewModels()
+}</code></pre>
+</div>
+<div class="pane pane-swift">
+  <div class="pane-head"><span class="lang-badge">iOS (Swift)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div>
+  <pre><code class="language-swift">@Observable                          // iOS 17+
+final class CartStore {
+    var count = 0
+    func add() { count += 1 }
+}
+
+@main
+struct ShopApp: App {
+    @State private var cart = CartStore()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(cart)   // poore tree ko milta hai
+        }
+    }
+}
+
+struct RootView: View {
+    var body: some View {
+        VStack {
+            CartBadge()
+            AddButton()
+        }
+    }
+}
+
+struct CartBadge: View {
+    @Environment(CartStore.self) private var cart
+    var body: some View { Text(&quot;Items: \(cart.count)&quot;) }
+}
+
+struct AddButton: View {
+    @Environment(CartStore.self) private var cart
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button(&quot;Add&quot;) { cart.add() }
+        Button(&quot;Close&quot;) { dismiss() }
+        Button(&quot;Call&quot;) {
+            if let url = URL(string: &quot;tel:123&quot;) { openURL(url) }
+        }
+    }
+}
+
+// custom environment value: @Entry (Xcode 16+)
+extension EnvironmentValues {
+    @Entry var apiBaseURL: String = &quot;https://api.example.com&quot;
+}
+// set:  RootView().environment(\.apiBaseURL, &quot;https://staging.example.com&quot;)
+// read: @Environment(\.apiBaseURL) private var apiBaseURL</code></pre>
+</div>
+  </div>
+  <p class="note"><span class="note-label">Note</span> SwiftUI <code>@Environment</code> ek hi jagah do kaam karta hai: built-in values (<code>\.dismiss</code>, <code>\.colorScheme</code>, <code>\.openURL</code>) aur injected objects (<code>@Environment(CartStore.self)</code>, iOS 17+). Compose mein UI-tree values ke liye <code>CompositionLocal</code> hai, aur object graph/DI ke liye Hilt (<code>@Provides @Singleton</code>, <code>@Inject</code>). Custom SwiftUI value ke liye <code>@Entry</code> Xcode 16+ ka macro hai (purana tareeka <code>EnvironmentKey</code>). Gotcha: agar <code>@Environment(CartStore.self)</code> non-optional hai aur kisi ancestor ne <code>.environment(cart)</code> nahi diya, app runtime pe crash karta hai, bilkul <code>staticCompositionLocalOf { error(&quot;Not provided&quot;) }</code> jaisa; optional banana ho toh <code>CartStore?</code> likho.</p>
+</section>
+
     <section class="card" id="gotchas" data-search="top 10 gotchas struct copy hota hai: `var b = a` ke baad `b` badalne se `a` nahi badalta. kotlin ki `data class` reference type hai. `let` wala struct poori tarah immutable hai, uski `var` property bhi nahi badal sakti. kotlin mein `val` sirf reference fix karta hai. argument labels: swift mein `greet(name: &quot;sam&quot;)` likhna padta hai, jab tak `_` se label na hataya ho. `switch` exhaustive hona chahiye aur fallthrough nahi hota. `else` ki jagah `default` aata hai. optionals: `!` force unwrap kotlin ke `!!` jaisa crash karta hai. `if let` / `guard let` / `??` use karo. arc retain cycles: closures mein `[weak self]`, aur do classes ke beech ek taraf `weak` reference. `++` aur `--` nahi hain, `+= 1` aur `-= 1` likho. default visibility `internal` hai, `public` nahi. bahar se subclass karne ke liye `open` chahiye. struct ke method jo khud ko badle, uspe `mutating` likhna padta hai. kotlin ka `.let { }` scope function hai, swift ka `let` constant hai. naam same, kaam alag.">
       <h2><a class="anchor" href="#gotchas">Top 10 gotchas for Kotlin devs</a></h2>
       <div class="callout"><strong>Sabse pehle ye 3 yaad rakho:</strong> Structs copy hote hain, argument labels call site pe likhne padte hain, aur ARC cycles ke liye <code>[weak self]</code>.</div>
@@ -1781,7 +2298,7 @@ struct TodoScreen: View {
 <script>
 (function () {
   "use strict";
-  var SUMMARY_TEXT = "29 topics (14 Compose vs SwiftUI) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.";
+  var SUMMARY_TEXT = "34 topics (14 Compose vs SwiftUI, 5 Android → iOS architecture) + top 10 gotchas. Kuch dhoondhna ho toh search box mein likho.";
   var input = document.getElementById("search");
   var clearBtn = document.getElementById("clear");
   var status = document.getElementById("status");
